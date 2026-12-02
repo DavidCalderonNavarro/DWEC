@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3</title>
+</head>
+<body>
+
+    <h1>Ejercicio 3</h1>
+
+     <script>
+
+        function Alumno(nombre, apellidos, id, NombreModulos, notasModulos) {
+
+            let alumno = this;
+
+            this.nombre = nombre;
+            this.apellidos = apellidos;
+            this.id = id;
+            this.NombreModulos = NombreModulos;
+            this.notasModulos = notasModulos;
+
+            this.setNombre = (nombre) => {
+                alumno.nombre = nombre;
+            }
+
+            this.getNombre = () => {
+                return alumno.nombre;
+            }
+
+            this.setApellidos = (apellidos) => {
+                alumno.apellidos = apellidos;
+            }
+
+            this.getApellidos = () => {
+                return alumno.apellidos;
+            }
+
+            this.setId = (id) => {
+                alumno.id = id;
+            }
+
+            this.getId = () => {
+                return alumno.id;
+            }
+
+            this.mostrarModulos = (id) => {
+
+                if (id === alumno.id) {
+
+                    for (let i = 0; i < alumno.NombreModulos.length; i++) {
+                        document.writeln(alumno.NombreModulos[i] + "<br>");
+                    }
+
+                }
+
+            }
+
+            this.nota = (nombreModulo) => {
+
+                for (let i = 0; i < alumno.NombreModulos.length; i++) {
+
+                    if (alumno.NombreModulos[i] === nombreModulo) {
+                        document.writeln(alumno.notasModulos[i] + "<br>");
+                    }
+
+                }
+
+            }
+
+            this.media = (id) => {
+
+                if (id === alumno.id) {
+
+                    let suma = 0;
+
+                    for (let i = 0; i < alumno.notasModulos.length; i++) {
+                        suma += alumno.notasModulos[i];
+                    }
+
+                    let resultado = suma / alumno.notasModulos.length;
+
+                    return resultado;
+
+                }
+
+            }
+
+            this.suspendido = (id) => {
+
+                if (id === alumno.id) {
+
+                    for (let i = 0; i < alumno.notasModulos.length; i++) {
+
+                        if (alumno.notasModulos[i] < 5) {
+                            document.writeln(alumno.notasModulos[i] + "<br>");
+                        }
+
+                    }
+
+                }
+
+            }
+
+            this.aprobadas = (id) => {
+
+                if (id === alumno.id) {
+
+                    for (let i = 0; i < alumno.notasModulos.length; i++) {
+
+                        if (alumno.notasModulos[i] >= 5) {
+                            document.writeln(alumno.notasModulos[i] + "<br>");
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+        let alumno1 = new Alumno("David", "Calderon", 1, ["Matematicas", "Lengua", "Historia"], [7, 8, 6])
+
+        document.writeln(alumno1.getId)
+
+    </script>
+    
+</body>
+</html>

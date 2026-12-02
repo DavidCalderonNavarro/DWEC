@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 1</h1>
+
+    <script>
+
+        function Alumno(nombre, apellidos, id, NombreModulos, notasModulos) {
+
+            this.nombre = nombre
+            this.apellidos = apellidos
+            this.id = id
+            this.NombreModulos = NombreModulos
+            this.notasModulos = notasModulos
+            this.setNombre = function setNombre(nombre) {
+
+                this.nombre = nombre
+
+            }
+            this.getNombre = function getNombre() {
+
+                return this.nombre
+
+            }
+            this.apellidos = function setApellidos(apellidos) {
+
+                this.apellidos = apellidos
+
+            }
+            this.apellidos = function getApellidos(apellidos) {
+
+                return this.apellidos
+
+            }
+            this.id = function setId(id) {
+
+                this.id = id
+
+            }
+            this.id = function getId() {
+
+                return this.id
+
+            }
+
+            this.mostrarModulos = function (id) {
+
+                if (id === this.id) {
+
+                    for (let i = 0; i < this.NombreModulos.length; i++) {
+
+                        document.writeln(this.NombreModulos[i] + "<br>")
+
+                    }
+
+                }
+
+            }
+
+            this.nota = function nota(nombreModulo) {
+
+                for (let i = 0; i < this.NombreModulos.length; i++) {
+
+                    if (this.NombreModulos === nombreModulo) {
+
+                        document.writeln(this.notasModulos[i] + "<br>")
+
+                    }
+                }
+
+            }
+
+            this.media = function media(id) {
+
+                if (id === this.id) {
+
+                    let suma = 0
+
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+
+                        suma += this.notasModulos[i]
+
+                    }
+
+                    let resultado = suma / this.notasModulos.length
+
+                    return resultado
+
+                }
+
+            }
+
+            this.suspendido = function suspendido(id){
+
+                if(id === this.id){
+
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+
+                        if(this.notasModulos[i] < 5){
+
+                            document.writeln(this.notasModulos[i])
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            this.aprobadas = function aprobadas(id){
+
+                if(id === this.id){
+
+                    for (let i = 0; i < this.notasModulos.length; i++) {
+
+                        if(this.notasModulos[i] >= 5){
+
+                            document.writeln(this.notasModulos[i])
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
