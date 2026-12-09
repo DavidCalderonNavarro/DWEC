@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4</title>
+</head>
+
+<body>
+
+    <script>
+
+        let clase = {
+
+            alumnos: [],
+
+            matricular: (alumno) => {
+                clase.alumnos.push(alumno);
+            },
+
+            eliminar: (id) => {
+                clase.alumnos = clase.alumnos.filter(alumno => alumno.id !== id);
+            },
+
+            numero: () => {
+                return clase.alumnos.length;
+            },
+
+            mostrar: (id) => {
+                return clase.alumnos.find(alumno => alumno.id === id);
+            }
+        };
+
+    </script>
+
+</body>
+
+</html>

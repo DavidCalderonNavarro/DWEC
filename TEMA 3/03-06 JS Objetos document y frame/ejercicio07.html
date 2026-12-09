@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 7</title>
+</head>
+
+<body>
+  <h1>Objeto Document</h1>
+  <h2>Método getElementsByTagName()</h2>
+  <p>Una lista ordenada:</p>
+  <ol>
+    <li>Torremolinos</li>
+    <li>Málaga</li>
+    <li>Granada</li>
+    <li>Sevilla</li>
+    <li>Alhaurín</li>
+    <li>Churriana</li>
+  </ol>
+  <p id="indice"></p>
+  <h2 id="lista"></h2>
+  <script>
+    const numero = Number(prompt("Ingrese el número que deseas seleccionar:", ""));
+    const collection = document.getElementsByTagName("li");
+
+    if (Number.isInteger(numero) && numero >= 1 && numero <= collection.length) {
+      document.getElementById("indice").textContent = "El " + numero + "º elemento de la lista es:";
+      document.getElementById("lista").textContent = collection[numero - 1].textContent;
+    } else {
+      document.getElementById("indice").textContent = "Número no válido";
+    }
+  </script>
+</body>
+
+</html>

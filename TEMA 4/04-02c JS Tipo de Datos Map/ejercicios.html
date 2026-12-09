@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios</title>
+</head>
+
+<body>
+
+    <script>
+
+
+        document.writeln("<h1>Ejercicios de Map</h1>");
+
+        let personajes = new Map();
+        
+        personajes.set("Homer", "Inspector de seguridad");
+        personajes.set("Marge", "Ama de casa");
+        personajes.set("Bart", "Estudiante");
+        personajes.set("Lisa", "Estudiante");
+        personajes.set("Krusty", "Payaso");
+        personajes.set("Moe", "Camarero");
+
+        document.writeln("<h2>Ejercicio 0</h2>");
+        document.writeln("Hola mundo");
+
+        document.writeln("<h2>Ejercicio 1: Crear un Map</h2>");
+
+        for (let [nombre, ocupacion] of personajes) {
+            document.writeln(nombre + " - " + ocupacion + "<br>");
+        }
+
+        document.writeln("<h2>Ejercicio 2: Imprimir ocupaciones</h2>");
+
+        for (let [nombre, ocupacion] of personajes) {
+            document.writeln(nombre + " trabaja como " + ocupacion + "<br>");
+        }
+
+        document.writeln("<h2>Ejercicio 3: Encontrar personajes por ocupación</h2>");
+
+        function buscarPorOcupacion(map, ocupacion) {
+            let encontrados = [];
+
+            for (let [nombre, trabajo] of map) {
+                if (trabajo === ocupacion) {
+                    encontrados.push(nombre);
+                }
+            }
+
+            return encontrados;
+        }
+
+        document.writeln(buscarPorOcupacion(personajes, "Estudiante").join(", ") + "<br>");
+
+        document.writeln("<h2>Ejercicio 4: Modificar ocupación</h2>");
+
+        function modificarOcupacion(map, nombre, nuevaOcupacion) {
+            if (map.has(nombre)) {
+                map.set(nombre, nuevaOcupacion);
+            }
+        }
+
+        modificarOcupacion(personajes, "Bart", "Skater");
+
+        document.writeln("Bart: " + personajes.get("Bart") + "<br>");
+
+        document.writeln("<h2>Ejercicio 5: Contar ocupaciones únicas</h2>");
+
+        function contarOcupacionesUnicas(map) {
+            let ocupaciones = new Set(map.values());
+            return ocupaciones.size;
+        }
+
+        document.writeln("Ocupaciones únicas: " + contarOcupacionesUnicas(personajes) + "<br>");
+
+        document.writeln("<h2>Ejercicio 6: Eliminar personaje</h2>");
+
+        function eliminarPersonaje(map, nombre) {
+            map.delete(nombre);
+        }
+
+        eliminarPersonaje(personajes, "Moe");
+
+        document.writeln("Moe eliminado: " + !personajes.has("Moe") + "<br>");
+
+        document.writeln("<h2>Ejercicio 7: Combinar dos Maps</h2>");
+
+        let personajes2 = new Map();
+
+        personajes2.set("Homer", "Trabajador");
+        personajes2.set("Milhouse", "Estudiante");
+        personajes2.set("Nelson", "Estudiante");
+
+        function combinarMaps(map1, map2) {
+            let combinado = new Map(map1);
+
+            for (let [nombre, ocupacion] of map2) {
+                if (combinado.has(nombre)) {
+                    combinado.set(nombre, combinado.get(nombre) + " " + ocupacion);
+                } else {
+                    combinado.set(nombre, ocupacion);
+                }
+            }
+
+            return combinado;
+        }
+
+        let personajesCombinados = combinarMaps(personajes, personajes2);
+
+        for (let [nombre, ocupacion] of personajesCombinados) {
+            document.writeln(nombre + " - " + ocupacion + "<br>");
+        }
+
+        document.writeln("<h2>Ejercicio 8: Eliminar personajes repetidos</h2>");
+
+        function eliminarRepetidos(map) {
+            let nuevoMap = new Map();
+
+            for (let [nombre, ocupacion] of map) {
+                if (!nuevoMap.has(nombre)) {
+                    nuevoMap.set(nombre, ocupacion);
+                }
+            }
+
+            return nuevoMap;
+        }
+
+        let personajesSinRepetidos = eliminarRepetidos(personajesCombinados);
+
+        for (let [nombre, ocupacion] of personajesSinRepetidos) {
+            document.writeln(nombre + " - " + ocupacion + "<br>");
+        }
+
+
+    </script>
+
+</body>
+
+</html>

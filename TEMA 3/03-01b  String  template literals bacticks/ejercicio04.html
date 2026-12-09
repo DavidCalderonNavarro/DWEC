@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4</title>
+</head>
+<body>
+  <h1>Ejercicio 4</h1>
+  <div id="resultado"></div>
+
+  <script>
+    const usuarios = [" ana ", "PEDRO", "maria "];
+
+    const usuariosFormateados = usuarios.map(nombre => {
+      const limpio = nombre.trim().toLowerCase();
+      return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+    });
+
+    const listaHTML = `<ul>
+      ${usuariosFormateados.map(nombre => `<li>${nombre}</li>`).join("\n      ")}
+    </ul>`;
+
+    document.getElementById("resultado").innerHTML = listaHTML;
+
+    usuariosFormateados.forEach(nombre => console.log(nombre.padEnd(10, ".")));
+
+  </script>
+</body>
+</html>

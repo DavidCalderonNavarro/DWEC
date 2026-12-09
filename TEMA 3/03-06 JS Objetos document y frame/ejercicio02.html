@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 2</title>
+</head>
+
+<body>
+  <h1>Ejercicio 2</h1>
+  <div id="resultado"></div>
+  <script>
+
+    const propiedades = {
+      domain: document.domain,
+      lastModified: document.lastModified,
+      readyState: document.readyState,
+      referrer: document.referrer || "No hay documento anterior",
+      title: document.title,
+      URL: document.URL
+    };
+
+    const resultado = document.getElementById("resultado");
+    for (const propiedad in propiedades) {
+      const parrafo = document.createElement("p");
+      parrafo.textContent = propiedad + ": " + propiedades[propiedad];
+      resultado.appendChild(parrafo);
+    }
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 1</title>
+</head>
+
+<body>
+  <h1>Ejercicio 1</h1>
+  <a name="ancla1"></a>
+  <a href="https://www.google.com">Google</a>
+  <a href="https://www.wikipedia.org">Wikipedia</a>
+  <form action="#">
+    <input type="text" name="nombre">
+  </form>
+  <img src="https://via.placeholder.com/100" alt="Imagen de prueba">
+  <script>
+    const colecciones = [
+      ["anchors", document.anchors],
+      ["applets", document.applets],
+      ["links", document.links],
+      ["forms", document.forms],
+      ["images", document.images],
+      ["scripts", document.scripts],
+      ["styleSheets", document.styleSheets]
+    ];
+
+    colecciones.forEach(([nombre, coleccion]) => {
+      document.body.insertAdjacentHTML("beforeend", `<h2>${nombre}</h2>`);
+      const lista = document.createElement("ul");
+      if (coleccion) {
+        for (let i = 0; i < coleccion.length; i++) {
+          const elemento = document.createElement("li");
+          elemento.textContent = coleccion[i].outerHTML || coleccion[i].href || nombre;
+          lista.appendChild(elemento);
+        }
+      } else {
+        const elemento = document.createElement("li");
+        elemento.textContent = "No disponible en este navegador";
+        lista.appendChild(elemento);
+      }
+      document.body.appendChild(lista);
+    });
+
+    document.body.insertAdjacentHTML("beforeend", `<h2>cookie</h2><p>${document.cookie || "No hay cookies disponibles"}</p>`);
+  </script>
+  
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 05</title>
+</head>
+<body>
+  <p class="linea">Texto 1</p>
+  <p class="linea">Texto 2</p>
+  <p class="linea">Texto 3</p>
+  <script>
+    const lineas = document.querySelectorAll(".linea");
+    lineas.forEach((linea, indice) => {
+      if (indice % 2 === 0) {
+        linea.style.color = "blue";
+      } else {
+        linea.style.color = "green";
+      }
+    });
+  </script>
+</body>
+</html>

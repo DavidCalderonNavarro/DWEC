@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicio 3</title>
 </head>
+
 <body>
 
     <h1>Ejercicio 3</h1>
 
-     <script>
+    <script>
 
         function Alumno(nombre, apellidos, id, NombreModulos, notasModulos) {
 
@@ -62,7 +64,7 @@
                 for (let i = 0; i < alumno.NombreModulos.length; i++) {
 
                     if (alumno.NombreModulos[i] === nombreModulo) {
-                        document.writeln(alumno.notasModulos[i] + "<br>");
+                        return notasModulos[i];
                     }
 
                 }
@@ -94,7 +96,7 @@
                     for (let i = 0; i < alumno.notasModulos.length; i++) {
 
                         if (alumno.notasModulos[i] < 5) {
-                            document.writeln(alumno.notasModulos[i] + "<br>");
+                            document.writeln(alumno.notasModulos[i] + ", ");
                         }
 
                     }
@@ -110,7 +112,7 @@
                     for (let i = 0; i < alumno.notasModulos.length; i++) {
 
                         if (alumno.notasModulos[i] >= 5) {
-                            document.writeln(alumno.notasModulos[i] + "<br>");
+                            document.writeln(alumno.notasModulos[i] + ", ");
                         }
 
                     }
@@ -121,11 +123,26 @@
 
         }
 
-        let alumno1 = new Alumno("David", "Calderon", 1, ["Matematicas", "Lengua", "Historia"], [7, 8, 6])
+        let alumno1 = new Alumno("David", "Calderon", 1, ["Matematicas", "Lengua", "Historia"], [2, 8, 6])
 
-        document.writeln(alumno1.getId)
+        document.writeln(alumno1.getNombre() + "<br>");
+        document.writeln(alumno1.getApellidos() + "<br>");
+        document.writeln(alumno1.getId());
+        document.writeln("<br>Modulos: <br>");
+        alumno1.mostrarModulos(alumno1.getId());
+        document.writeln("<br>Notas: <br>");
+        document.writeln("Matematicas: " + alumno1.nota("Matematicas"));
+        document.writeln("Lengua: " + alumno1.nota("Lengua"));
+        document.writeln("Historia: " + alumno1.nota("Historia"));
+        document.writeln("<br>Media: " + alumno1.media(alumno1.getId()) + "<br>");
+        document.writeln("Suspensos: ");
+        alumno1.suspendido(alumno1.getId());
+        document.writeln("<br>Apobadas: ");
+        alumno1.aprobadas(alumno1.getId());
+
 
     </script>
-    
+
 </body>
+
 </html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 6</title>
+</head>
+
+<body>
+  <h1>Ejercicio 6</h1>
+  <p><input type="text" name="etiquetaARellenar1"> elemento1</p>
+  <p><input type="text" name="etiquetaARellenar2"> elemento2</p>
+  <script>
+    const nombre = prompt("Ingrese su nombre:", "");
+    const elementos1 = document.getElementsByName("etiquetaARellenar1");
+    const elementos2 = document.getElementsByName("etiquetaARellenar2");
+
+    if (elementos1.length > 0) {
+      elementos1[0].value = nombre || "";
+    }
+    if (elementos2.length > 0) {
+      elementos2[0].value = nombre || "";
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3</title>
+</head>
+<body>
+  <h1>Ejercicio 3</h1>
+  <p id="mensaje"></p>
+  <p id="mensajeMayusculas"></p>
+
+  <script>
+    const nombre = " juan pérez ";
+    const producto = "Teclado mecánico RGB";
+    const fecha = "09/10/2025";
+
+    const nombreFormateado = nombre.trim()
+      .split(" ")
+      .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase())
+      .join(" ");
+
+    const mensaje = `Hola ${nombreFormateado}, tu pedido del producto ${producto} se enviará el ${fecha}.`;
+    const mensajeMayusculas = mensaje.toUpperCase();
+
+    document.getElementById("mensaje").textContent = mensaje;
+    document.getElementById("mensajeMayusculas").textContent = mensajeMayusculas;
+    console.log(mensaje);
+    console.log(mensajeMayusculas);
+
+  </script>
+</body>
+</html>

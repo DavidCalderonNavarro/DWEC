@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2</title>
+</head>
+<body>
+  <h1>Ejercicio 2</h1>
+  <p id="resultado"></p>
+
+  <script>
+
+    const producto = "auriculares inalámbricos";
+    const precio = 59.99;
+    const marca = "SoundMax";
+
+    const descripcion = `Los ${producto} de la marca ${marca} cuestan ${precio}€.`;
+
+    const descripcionCapitalizada = descripcion
+      .split(" ")
+      .map(palabra => palabra.charAt(0).toUpperCase() + palabra.slice(1))
+      .join(" ");
+
+    const resultado = descripcionCapitalizada.replace("€", " euros");
+
+    document.getElementById("resultado").textContent = resultado;
+    console.log(resultado);
+
+  </script>
+</body>
+</html>

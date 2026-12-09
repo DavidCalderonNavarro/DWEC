@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 567</title>
+</head>
+
+<body>
+
+    <script>
+
+        function Instituto(nombre, direccion, id) {
+
+            this.nombre = nombre;
+            this.direccion = direccion;
+            this.id = id;
+
+            this.cambiarNombre = function (direccion) {
+
+                if (direccion == this.direccion) {
+
+                    this.nombre = direccion;
+
+                }
+
+            }
+
+            this.mostrar = function (id) {
+
+                if (id == this.id) {
+
+                    document.writeln("Nombre: " + this.nombre);
+                    document.writeln("Direccion: " + this.direccion);
+                    document.writeln("ID: " + this.id);
+
+                }
+
+            }
+
+            this.cambiarNombre2 = (direccion) => (direccion == this.direccion) ? direccion : this.nombre;
+            this.mostrar2 = (id) => {
+
+                if (id == this.id) {
+
+                    document.writeln("Nombre: " + this.nombre);
+                    document.writeln("Direccion: " + this.direccion);
+                    document.writeln("ID: " + this.id);
+
+                }
+
+            };
+
+        }
+
+
+    </script>
+
+</body>
+
+</html>

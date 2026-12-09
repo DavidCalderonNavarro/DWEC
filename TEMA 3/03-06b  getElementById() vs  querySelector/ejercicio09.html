@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 9</title>
+  <style>
+    .oculto {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="panel oculto">Contenido secreto</div>
+  <button id="toggle">Mostrar/Ocultar</button>
+  <script>
+    const boton = document.getElementById("toggle");
+    const panel = document.querySelector(".panel");
+    boton.addEventListener("click", () => {
+      panel.classList.toggle("oculto");
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 8</title>
+</head>
+
+<body>
+  <h1>Una cabecera h1</h1>
+  <h2>Una cabecera h2</h2>
+  <p>Un párrafo</p>
+  <span>Torremolinos</span>
+  <p id="explica"></p>
+  <h2 id="elemento"></h2>
+  <script>
+    const etiqueta = prompt("Ingrese la etiqueta cuyo contenido deseas conocer (p, h1, h2, span):", "");
+    const collection = document.getElementsByTagName(etiqueta);
+
+    if (collection.length > 0) {
+      document.getElementById("explica").textContent = "El contenido de la etiqueta " + etiqueta + " es:";
+      document.getElementById("elemento").innerHTML = collection[0].innerHTML;
+    } else {
+      document.getElementById("explica").textContent = "No se ha encontrado esa etiqueta.";
+    }
+  </script>
+</body>
+
+</html>

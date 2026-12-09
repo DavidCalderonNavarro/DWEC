@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5</title>
+</head>
+<body>
+  <h1>Ejercicio 5</h1>
+  <div id="resultado"></div>
+
+  <script>
+    const nombre = "Lucía";
+    const hobby = "leer libros de ciencia ficción";
+
+    const mensaje = `A ${nombre} le encanta ${hobby}.`;
+    const longitud = mensaje.length;
+    const contieneFiccion = mensaje.includes("ficción");
+    const mensajeReemplazado = mensaje.replace("ficción", "aventuras");
+    const mensajeMinusculas = mensaje.toLowerCase();
+    const mensajeMayusculas = mensaje.toUpperCase();
+
+    const resultados = [
+      `Mensaje: ${mensaje}`,
+      `Número de caracteres: ${longitud}`,
+      `¿Incluye "ficción"?: ${contieneFiccion}`,
+      `Texto con reemplazo: ${mensajeReemplazado}`,
+      `En minúsculas: ${mensajeMinusculas}`,
+      `En mayúsculas: ${mensajeMayusculas}`
+    ];
+
+    document.getElementById("resultado").innerHTML =
+      `<ul>${resultados.map(item => `<li>${item}</li>`).join("")}</ul>`;
+    resultados.forEach(console.log);
+    
+  </script>
+</body>
+</html>
