@@ -13,46 +13,49 @@
         <div>
             <fieldset>
                 <legend> Datos Personales </legend>
-                <p> Nombre: <input type="text" name="name_control" autofocus required /> </p>
-                <p> Contraseña: <input type="password" name="pass_control" required /></p>
-                <p> Correo Electrónico: <input type="email" name="email_control" required /></p>
+                <p> Nombre: <input type="text" name="name_control" autofocus required id="name_control" /> </p>
+                <p> Contraseña: <input type="password" name="pass_control" required id="pass_control" /></p>
+                <p> Correo Electrónico: <input type="email" name="email_control" required id="email_control" /></p>
                 <br />
             </fieldset>
             <fieldset>
                 <legend> Gustos </legend>
                 <br />
-                <p> URL: <input type="url" name="url_control" placeholder="Escripe la URL de tu página web personal" />
+                <p> URL: <input type="url" name="url_control" placeholder="Escripe la URL de tu página web personal"
+                        id="url_control" />
                 </p>
-                <p> Fecha: <input type="date" name="date_control" /> </p>
-                <p> Tiempo: <input type="time" name="time_control" /> </p>
-                <p> Número (min -10, max 10): <input type="number" name="number_control" min="-10" max="10" value="0" />
+                <p> Fecha: <input type="date" name="date_control" id="date_control" /> </p>
+                <p> Tiempo: <input type="time" name="time_control" id="time_control" /> </p>
+                <p> Número (min -10, max 10): <input type="number" name="number_control" min="-10" max="10" value="0"
+                        id="number_control" />
                 </p>
-                <p> Teléfono: <input type="tel" name="tel_control" /></p>
-                <p> Término de búsqueda: <input type="search" name="search_control" /></p>
-                <p> Color Favorito: <input type="color" name="color_control" /></p>
+                <p> Teléfono: <input type="tel" name="tel_control" id="tel_control" /></p>
+                <p> Término de búsqueda: <input type="search" name="search_control" id="search_control" /></p>
+                <p> Color Favorito: <input type="color" name="color_control" id="color_control" /></p>
                 <br /><br />
             </fieldset>
             <fieldset>
                 <legend> Informatica </legend>
                 <br />
                 <p> Sistema operativo:
-                    <select name="sistema_control">
+                    <select name="sistema_control" id="sistema_control">
                         <option value="windows">Windows</option>
                         <option value="linux">Linux</option>
                         <option value="macos">Macos</option>
                     </select>
                 </p>
                 <p> Que lenguaje de programación web conoces? </p>
-                <input name="lenguaje_control" type="checkbox" value="html5" checked /> Html5
-                <input name="lenguaje_control" type="checkbox" value="ccs3" checked /> Css3
-                <input name="lenguaje_control" type="checkbox" value="javascript" /> JavaScript
-                <input name="lenguaje_control" type="checkbox" value="php" /> Php
-                <input name="lenguaje_control" type="checkbox" value="python" /> Python </p>
+                <input name="lenguaje_control" type="checkbox" value="html5" checked id="lenguaje_control_html" /> Html5
+                <input name="lenguaje_control" type="checkbox" value="ccs3" checked id="lenguaje_control_css" /> Css3
+                <input name="lenguaje_control" type="checkbox" value="javascript" id="lenguaje_control_js" /> JavaScript
+                <input name="lenguaje_control" type="checkbox" value="php" id="lenguaje_control_php" /> Php
+                <input name="lenguaje_control" type="checkbox" value="python" id="lenguaje_control_python" /> Python
+                </p>
                 <p> Sabes utilizar Python? </p>
-                <p> <input name="python_control" type="radio" value="si" checked /> Si <input name="python_control"
-                        type="radio" value="no" /> No </p>
+                <p> <input name="python_control" type="radio" value="si" checked id="python_control_si" /> Si <input
+                        name="python_control" type="radio" value="no" id="python_control_no" /> No </p>
                 <p> Comentarios: </p>
-                <p> <textarea name="comentario_control" rows="4" cols="50"></textarea> </p>
+                <p> <textarea name="comentario_control" rows="4" cols="50" id="comentario_control"></textarea> </p>
                 <p>
                     <br /><br />
                     <input type="submit" value="Submit!" />
@@ -60,13 +63,131 @@
         </div>
     </form>
     <h2> Ejercicio2 </h2>
-    <div id="Ejercicio2"> </div>
+    <div id="Ejercicio2"> <input type="button" value="Ver Contenido" onclick="verEj1FormularioMetodo3()" />
+
+        <script>
+            /*
+            Crea una funcion que Use el Método 3 a través de la colección forms[] del objeto document,  
+            que contiene la referencia a todos los controles del formulario para para mostrar los
+             datos del formulario con InnerElements. Añade un boton que llame a esa función.
+            */
+
+            function verEj1FormularioMetodo3() {
+                var miformulario = document.forms[0];
+                var cadena = "";
+                for (i = 0; i < miformulario.length; i++) {
+                    cadena += "<b>" + miformulario[i].name + ":</b> ";
+                    cadena += miformulario[i].value + "<br>";
+                }
+                document.getElementById("Ejercicio2").innerHTML = cadena;
+            }
+        </script>
+    </div>
+
     <h2> Ejercicio3 </h2>
-    <div id="Ejercicio3"> </div>
+    <div id="Ejercicio3"> <input type="button" value="MostrarDatosName" onclick="verEj1FormularioMetodo2()" />
+
+        <script>
+            /*
+            Usa el Método 2 A través del método getElementsByTagName() . Añade un botón
+            (MostrarDatosName) que llame una función para mostrar los datos del formulario con InnerElements
+            en el div con id ejercicio3
+            */
+
+            function verEj1FormularioMetodo2() {
+                var miformulario = document.getElementsByTagName("input");
+                var cadena = "";
+                for (i = 0; i < miformulario.length; i++) {
+                    cadena += "<b>" + miformulario[i].name + "</b><br>";
+
+                }
+                document.getElementById("Ejercicio3").innerHTML = cadena;
+            }
+
+        </script>
+
+    </div>
+
     <h2> Ejercicio4 </h2>
-    <div id="Ejercicio4"> </div>
+    <div id="Ejercicio4"> <input type="button" value="Mostrar datos" onclick="verEj1FormularioMetodo1()" />
+
+        <script>
+
+            /*
+            Añade ids cada control y Usa el Método 1 A través del método getElementById() del DOM,
+            que nos permite acceder a un objeto a través de su atributo ID. Ejemplo: var
+            formulario=document.getElementById("contactar"); Añade un botón que llame una función para mostrar
+            los datos del formulario con InnerElements en el div con id ejercicio3
+            */
+
+            function verEj1FormularioMetodo1() {
+
+                var cadena = "";
+
+                cadena += "Nombre: " + document.getElementById("name_control").value + "<br>";
+                cadena += "Contraseña: " + document.getElementById("pass_control").value + "<br>";
+                cadena += "Email: " + document.getElementById("email_control").value + "<br>";
+                cadena += "URL: " + document.getElementById("url_control").value + "<br>";
+                cadena += "Fecha: " + document.getElementById("date_control").value + "<br>";
+                cadena += "Tiempo: " + document.getElementById("time_control").value + "<br>";
+                cadena += "Número: " + document.getElementById("number_control").value + "<br>";
+                cadena += "Teléfono: " + document.getElementById("tel_control").value + "<br>";
+                cadena += "Búsqueda: " + document.getElementById("search_control").value + "<br>";
+                cadena += "Color: " + document.getElementById("color_control").value + "<br>";
+                cadena += "Sistema Operativo: " + document.getElementById("sistema_control").value + "<br>";
+                cadena += "Conoces html: " + document.getElementById("lenguaje_control_html").checked + "<br>";
+                cadena += "Conoces css: " + document.getElementById("lenguaje_control_css").checked + "<br>";
+                cadena += "Conoces javaScript: " + document.getElementById("lenguaje_control_js").checked + "<br>";
+                cadena += "Conoces php: " + document.getElementById("lenguaje_control_php").checked + "<br>";
+                cadena += "Conoces Python: " + document.getElementById("lenguaje_control_python").checked + "<br>";
+                cadena += "Sabes usar Python: " + document.getElementById("python_control_si").checked + "<br>";
+                cadena += "No sabes usar Python: " + document.getElementById("python_control_no").checked + "<br>";
+                cadena += "Comentario: " + document.getElementById("comentario_control").value + "<br>";
+
+
+                document.getElementById("Ejercicio4").innerHTML = cadena;
+
+            }
+
+        </script>
+
+    </div>
     <h2> Ejercicio5</h2>
-    <div id="Ejercicio5"> </div>
+    <div id="Ejercicio5"> <input type="button" value="Rellenar Formulario" onclick="rellenarFormulario()" />
+
+        <script>
+
+            /*
+            Crea un boton que te rellene con datos el formulario con el metodo anterior que más te guste.
+            */
+
+            function rellenarFormulario() {
+
+                document.getElementById("name_control").value = "David";
+                document.getElementById("pass_control").value = "123456";
+                document.getElementById("email_control").value = "david@gmail.com";
+                document.getElementById("url_control").value = "https://hola.com";
+                document.getElementById("date_control").value = "2026-12-09";
+                document.getElementById("time_control").value = "20:55";
+                document.getElementById("number_control").value = 5;
+                document.getElementById("tel_control").value = 643124420;
+                document.getElementById("search_control").value = "hola";
+                document.getElementById("color_control").value = "#000000"
+                document.getElementById("sistema_control").value = "linux";
+                document.getElementById("lenguaje_control_html").checked = false;
+                document.getElementById("lenguaje_control_css").checked = false;
+                document.getElementById("lenguaje_control_js").checked = false;
+                document.getElementById("lenguaje_control_php").checked = false;
+                document.getElementById("lenguaje_control_python").checked = false;
+                document.getElementById("python_control_si").checked = false;
+                document.getElementById("python_control_no").checked = true;
+                document.getElementById("comentario_control").value = "Hola, mundo";
+
+            }
+
+        </script>
+
+    </div>
     <h2> Ejercicio6 </h2>
     <div id="Ejercicio6"> </div>
 
