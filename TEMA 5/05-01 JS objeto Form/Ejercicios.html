@@ -9,7 +9,7 @@
 
 <body>
 
-    <form action="" method="post">
+    <form action="" method="post" id="formulario">
         <div>
             <fieldset>
                 <legend> Datos Personales </legend>
@@ -189,7 +189,40 @@
 
     </div>
     <h2> Ejercicio6 </h2>
-    <div id="Ejercicio6"> </div>
+    <div id="Ejercicio6"> <input type="button" value="Comprobar Formulario" onclick="comprobarFormulario()" />
+
+
+        <script>
+
+            /*
+            Haz una funcion que Empleando la propiedad elements[] haga un bucle que recorra el 
+            formulario y compruebe que ninguno de los controles esta en blanco.
+            if (objFormulario.elements[i].value == "") { .... }
+            */
+
+            function comprobarFormulario() {
+
+                var objFormulario = document.getElementById("formulario");
+                var todosRellenos = true;
+
+                for (var i = 0; i < objFormulario.elements.length; i++) {
+                    if (objFormulario.elements[i].value == "") {
+                        todosRellenos = false;
+                        break;
+                    }
+                }
+
+                if (todosRellenos) {
+                    alert("Todos los campos están rellenos.");
+                } else {
+                    alert("Hay campos vacíos.");
+                }
+            }
+
+        </script>
+
+
+    </div>
 
 </body>
 
