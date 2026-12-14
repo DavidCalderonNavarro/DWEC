@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen DWEC Tema 3</title>
+    <!-- Libreria date.js para el ejercicio 4 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datejs/1.0/date.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        img { height: 80px; margin: 3px; }
+        #crono { font-size: 30px; }
+    </style>
+</head>
+<body>
+
+<h1>Tu Nombre</h1>
+
+<!-- ===================== EJERCICIO 1 ===================== -->
+<h2>ejercicio 1</h2>
+<form onsubmit="return false">
+    Año: <input type="number" id="anio">
+    Mes: <input type="number" id="mes" min="1" max="12">
+    Día: <input type="number" id="dia" min="1" max="31">
+    <button type="button" onclick="calcularDias()">Calcular</button>
+</form>
+<div id="res1"></div>
+
+<!-- ===================== EJERCICIO 2 ===================== -->
+<h2>ejercicio 2</h2>
+<form onsubmit="return false">
+    <button type="button" id="btnCrono" onclick="cronometro()">Empezar</button>
+</form>
+<div id="crono">0.0</div>
+<div id="res2"></div>
+
+<!-- ===================== EJERCICIO 3 ===================== -->
+<h2>ejercicio 3</h2>
+<form onsubmit="return false">
+    Latitud: <input type="number" id="latitud" step="any">
+    Longitud: <input type="number" id="longitud" step="any">
+    <button type="button" onclick="calcularDistancia()">Calcular distancia</button>
+</form>
+<div id="res3"></div>
+
+<!-- ===================== EJERCICIO 4 ===================== -->
+<h2>ejercicio 4</h2>
+<button type="button" onclick="calcularFechas()">Mostrar fechas</button>
+<div id="res4"></div>
+
+<!-- ===================== EJERCICIO 5 ===================== -->
+<h2>ejercicio 5</h2>
+<form onsubmit="return false">
+    Números separados por coma: <input type="text" id="numeros" placeholder="1,2,3">
+    <button type="button" onclick="pintarNumeros()">Pintar</button>
+</form>
+<div id="res5"></div>
+
+<!-- ===================== EJERCICIO 6 ===================== -->
+<h2>ejercicio 6</h2>
+<form onsubmit="return false">
+    Color: <input type="color" id="color" onchange="rgbAHsl()">
+</form>
+<div id="res6"></div>
+
+<!-- ===================== EJERCICIO 7 ===================== -->
+<h2>ejercicio 7</h2>
+<button type="button" onclick="rotarIzquierda()">Rotar izquierda</button>
+<button type="button" onclick="rotarDerecha()">Rotar derecha</button>
+<button type="button" onclick="generarImagenes()">Nuevas imágenes</button>
+<div id="galeria"></div>
+
+<!-- ===================== EJERCICIO 8 ===================== -->
+<h2>ejercicio 8</h2>
+<form onsubmit="return false">
+    <button type="button" id="btnPedir" onclick="pedirCarta()">Pedir carta</button>
+    <button type="button" id="btnParar" onclick="parar()">Parar</button>
+</form>
+<div id="cartas"></div>
+<div id="puntos"></div>
+<div id="res8"></div>
+<div id="reiniciar"></div>
+
+<script>
+// ===================== EJERCICIO 1 =====================
+function calcularDias() {
+    let anio = parseInt(document.getElementById("anio").value);
+    let mes = parseInt(document.getElementById("mes").value);
+    let dia = parseInt(document.getElementById("dia").value);
+
+    if (isNaN(anio) || isNaN(mes) || isNaN(dia)) {
+        document.getElementById("res1").innerHTML = "Rellena todos los campos";
+        return;
+    }
+
+    // Los meses empiezan en 0. Uso UTC para que no afecte el cambio de hora
+    let fecha = Date.UTC(anio, mes - 1, dia);
+    let inicio = Date.UTC(1970, 0, 1); // 1 de febrero de 1970
+
+    // Milisegundos de diferencia pasados a dias
+    let dias = (fecha - inicio) / (1000 * 60 * 60 * 24);
+
+    document.getElementById("res1").innerHTML = "Han pasado " + dias + " días desde el 01/02/1970";
+}
+
+// ===================== EJERCICIO 2 =====================
+let intervalo = null;
+let tiempoInicio = 0;
+
+function cronometro() {
+    if (intervalo == null) {
+        // Arrancar
+        tiempoInicio = Date.now();
+        // Se actualiza cada 100 ms para ver las decimas
+        intervalo = setInterval(function () {
+            let segundos = (Date.now() - tiempoInicio) / 1000;
+            document.getElementById("crono").innerHTML = segundos.toFixed(1);
+        }, 100);
+        document.getElementById("btnCrono").innerHTML = "Parar";
+        document.getElementById("res2").innerHTML = "";
+    } else {
+        // Parar
+        clearInterval(intervalo);
+        intervalo = null;
+        let total = Date.now() - tiempoInicio;
+        let segundos = Math.floor(total / 1000);
+        let milisegundos = total % 1000;
+        document.getElementById("crono").innerHTML = (total / 1000).toFixed(1);
+        document.getElementById("res2").innerHTML = "Transcurridos: " + segundos + " segundos y " + milisegundos + " milisegundos";
+        document.getElementById("btnCrono").innerHTML = "Empezar";
+    }
+}
+
+// ===================== EJERCICIO 3 =====================
+function calcularDistancia() {
+    
+    let lat = parseFloat(document.getElementById("latitud").value);
+    let lon = parseFloat(document.getElementById("longitud").value);
+    let salida = document.getElementById("res3");
+
+    if (isNaN(lat) || isNaN(lon)) {
+        salida.innerHTML = "Introduce latitud y longitud";
+        return;
+    }
+    if (!navigator.geolocation) {
+        salida.innerHTML = "El navegador no soporta geolocalización";
+        return;
+    }
+
+    salida.innerHTML = "Obteniendo tu posición...";
+
+    navigator.geolocation.getCurrentPosition(function (posicion) {
+        // Diferencia entre mi posicion y el destino
+        let difLat = lat - posicion.coords.latitude;
+        let difLon = lon - posicion.coords.longitude;
+
+        // Pitagoras y 1 grado = 111 km
+        let grados = Math.sqrt(difLat * difLat + difLon * difLon);
+        let km = grados * 111;
+
+        salida.innerHTML = "La distancia aproximada es de " + km.toFixed(2) + " km";
+    }, function (error) {
+        salida.innerHTML = "No se pudo obtener la posición: " + error.message;
+    });
+}
+
+// ===================== EJERCICIO 4 =====================
+// Dias de la semana en date.js: 0 domingo, 1 lunes, 2 martes...
+// Meses: 0 enero ... 9 octubre
+function formato(fecha) {
+    return fecha.toString("dd/MM/yyyy");
+}
+
+function calcularFechas() {
+    let ayer = Date.today().addDays(-1);
+
+    // Segundo martes del mes pasado
+    let martes = Date.today().addMonths(-1).moveToNthOccurrence(2, 2);
+
+    // Primer domingo de octubre de este año
+    let domingo = Date.today().set({ day: 1, month: 9 }).moveToNthOccurrence(0, 1);
+
+    // Primer lunes de enero del año pasado
+    let lunes = Date.today().addYears(-1).set({ day: 1, month: 0 }).moveToNthOccurrence(1, 1);
+
+    let dosAnios = Date.today().addYears(2);
+
+    let maniana = Date.today().addDays(1).set({ hour: 18, minute: 30 });
+
+    document.getElementById("res4").innerHTML =
+        "<ol>" +
+        "<li>Ayer: " + formato(ayer) + "</li>" +
+        "<li>Segundo martes del mes pasado: " + formato(martes) + "</li>" +
+        "<li>Primer domingo de octubre: " + formato(domingo) + "</li>" +
+        "<li>Primer lunes del año pasado: " + formato(lunes) + "</li>" +
+        "<li>Dentro de dos años: " + formato(dosAnios) + "</li>" +
+        "<li>Mañana a las 18:30: " + maniana.toString("dd/MM/yyyy HH:mm") + "</li>" +
+        "</ol>";
+}
+
+// ===================== EJERCICIO 5 =====================
+function pintarNumeros() {
+    // Convierto el texto en un array
+    let lista = document.getElementById("numeros").value.split(",");
+    let html = "";
+
+    for (let i = 0; i < lista.length; i++) {
+        let numero = lista[i].trim();
+
+        // Recorro cada cifra (por si escriben 12, 305...)
+        for (let j = 0; j < numero.length; j++) {
+            let cifra = numero.charAt(j);
+            if (cifra >= "0" && cifra <= "9") {
+                html += "<img src='numbers/" + cifra + ".png' alt='" + cifra + "'>";
+            }
+        }
+        html += "&nbsp;&nbsp;&nbsp;"; // separacion entre numeros
+    }
+    document.getElementById("res5").innerHTML = html;
+}
+
+// ===================== EJERCICIO 6 =====================
+function rgbAHsl() {
+    let color = document.getElementById("color").value; // formato #rrggbb
+
+    // Corto el string y paso de hexadecimal a decimal (valores entre 0 y 1)
+    let r = parseInt(color.substring(1, 3), 16) / 255;
+    let g = parseInt(color.substring(3, 5), 16) / 255;
+    let b = parseInt(color.substring(5, 7), 16) / 255;
+
+    let max = Math.max(r, g, b);
+    let min = Math.min(r, g, b);
+    let h = 0;
+    let s = 0;
+    let l = (max + min) / 2;
+
+    if (max != min) {
+        // Tono
+        if (max == r) {
+            h = (60 * (g - b) / (max - min) + 360) % 360;
+        } else if (max == g) {
+            h = 60 * (b - r) / (max - min) + 120;
+        } else {
+            h = 60 * (r - g) / (max - min) + 240;
+        }
+        // Saturacion
+        if (l <= 0.5) {
+            s = (max - min) / (2 * l);
+        } else {
+            s = (max - min) / (2 - 2 * l);
+        }
+    }
+
+    document.getElementById("res6").innerHTML =
+        "RGB(" + Math.round(r * 255) + ", " + Math.round(g * 255) + ", " + Math.round(b * 255) + ")<br>" +
+        "HSL(" + Math.round(h) + "°, " + Math.round(s * 100) + "%, " + Math.round(l * 100) + "%)";
+}
+
+// ===================== EJERCICIO 7 =====================
+function generarImagenes() {
+    // Entre 4 y 10 imagenes
+    let cantidad = Math.floor(Math.random() * 7) + 4;
+    let html = "";
+
+    for (let i = 0; i < cantidad; i++) {
+        let n = Math.floor(Math.random() * 10); // 0 a 9
+        html += "<img class='girar' src='numbers/" + n + ".png' alt='" + n + "'>";
+    }
+    document.getElementById("galeria").innerHTML = html;
+}
+
+// Devuelve solo las imagenes de este ejercicio usando document.images
+function imagenesGaleria() {
+    let lista = [];
+    for (let i = 0; i < document.images.length; i++) {
+        if (document.images[i].className == "girar") {
+            lista.push(document.images[i]);
+        }
+    }
+    return lista;
+}
+
+function rotarDerecha() {
+    let img = imagenesGaleria();
+    let ultimo = img.length - 1;
+    let src = img[ultimo].src; // guardo la ultima
+    let alt = img[ultimo].alt;
+
+    for (let i = ultimo; i > 0; i--) {
+        img[i].src = img[i - 1].src;
+        img[i].alt = img[i - 1].alt;
+    }
+    img[0].src = src;
+    img[0].alt = alt;
+}
+
+function rotarIzquierda() {
+    let img = imagenesGaleria();
+    let ultimo = img.length - 1;
+    let src = img[0].src; // guardo la primera
+    let alt = img[0].alt;
+
+    for (let i = 0; i < ultimo; i++) {
+        img[i].src = img[i + 1].src;
+        img[i].alt = img[i + 1].alt;
+    }
+    img[ultimo].src = src;
+    img[ultimo].alt = alt;
+}
+
+generarImagenes(); // se cargan al abrir la pagina
+
+// ===================== EJERCICIO 8 =====================
+// Cartas de la baraja: las figuras son 10, 11 y 12
+const baraja = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
+let total = 0;
+
+function pedirCarta() {
+    let posicion = Math.floor(Math.random() * baraja.length);
+    let carta = baraja[posicion];
+
+    // Las figuras valen medio punto
+    if (carta >= 10) {
+        total += 0.5;
+    } else {
+        total += carta;
+    }
+
+    document.getElementById("cartas").innerHTML +=
+        "<img src='cartas/" + carta + ".png' alt='Carta " + carta + "'>";
+    document.getElementById("puntos").innerHTML = "Puntos: " + total;
+
+    if (total > 7.5) {
+        terminar(false, "Te has pasado de 7.5. Has perdido");
+    }
+}
+
+function parar() {
+    // Numero de la banca entre 3 y 10
+    let banca = Math.floor(Math.random() * 8) + 3;
+
+    if (total > banca || banca > 7.5) {
+        terminar(true, "La banca tiene " + banca + ". ¡Has ganado!");
+    } else {
+        terminar(false, "La banca tiene " + banca + ". Has perdido");
+    }
+}
+
+function terminar(ganado, mensaje) {
+    let imagen = ganado ? "ganar.png" : "perder.png";
+
+    document.getElementById("res8").innerHTML =
+        "<p>" + mensaje + "</p><img src='cartas/" + imagen + "' alt='" + (ganado ? "Ganas" : "Pierdes") + "'>";
+    document.getElementById("btnPedir").disabled = true;
+    document.getElementById("btnParar").disabled = true;
+    document.getElementById("reiniciar").innerHTML =
+        "<button type='button' onclick='reiniciar()'>Reiniciar</button>";
+}
+
+function reiniciar() {
+    total = 0;
+    document.getElementById("cartas").innerHTML = "";
+    document.getElementById("puntos").innerHTML = "";
+    document.getElementById("res8").innerHTML = "";
+    document.getElementById("reiniciar").innerHTML = "";
+    document.getElementById("btnPedir").disabled = false;
+    document.getElementById("btnParar").disabled = false;
+}
+</script>
+
+</body>
+</html>

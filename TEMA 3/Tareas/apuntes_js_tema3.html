@@ -1,0 +1,727 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Apuntes JS Tema 3</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f8;--card:#fff;--text:#1f2933;--title:#12355b;--accent:#1d5fa7;--line:#d9e0e7;--code:#f7f9fb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#11161c;--card:#1a222b;--text:#e4e9ee;--title:#cfe0f3;--accent:#7fb2e8;--line:#2e3a47;--code:#141b23}}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);max-width:960px;margin:auto;padding:16px;line-height:1.5}
+h1{color:var(--title);border-bottom:3px solid var(--accent);padding-bottom:8px}
+h2{color:var(--title);font-size:1.25rem;margin-top:32px;scroll-margin-top:140px}
+h3{margin:0 0 8px;font-size:1rem}
+nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+nav a{color:var(--accent);margin-right:14px;display:inline-block;text-decoration:none;font-size:.9rem}
+nav a:hover{text-decoration:underline}
+input{width:100%;padding:10px;box-sizing:border-box;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--text);margin-bottom:6px}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+article button{float:right;background:var(--card);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:4px 12px;cursor:pointer}
+pre{clear:both;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:12px;overflow:auto;max-height:420px;margin:0;font-size:.85rem}
+</style></head><body><h1>Apuntes JS · Tema 3</h1>
+<nav><input id="q" placeholder="Buscar: random, split, geolocation..."><a href="#s0">0. Plantilla y básicos</a><a href="#s1">1. String</a><a href="#s2">2. Template literals (backticks)</a><a href="#s3">3. Number</a><a href="#s4">4. Math</a><a href="#s5">5. Date</a><a href="#s6">6. date.js</a><a href="#s7">7. window</a><a href="#s8">8. location y navigator</a><a href="#s9">9. document y frames</a><a href="#s10">10. Examen modelo resuelto</a></nav><h2 id="s0">0. Plantilla y básicos</h2><article><h3>Cómo inicializar variables de cada tipo</h3><button>Copiar</button><pre>// let = se puede cambiar | const = no se reasigna | var = antiguo
+let x;                       // sin valor: undefined
+let nada = null;             // vacío a propósito
+
+// STRING
+let s = &quot;&quot;;                  // vacío
+let s2 = &#x27;Hola&#x27;;
+let s3 = `Hola ${s2}`;
+let s4 = String(123);        // &quot;123&quot;
+
+// NUMBER
+let n = 0;
+let dec = 3.14;
+let n2 = Number(&quot;12.5&quot;);     // 12.5
+let n3 = parseInt(&quot;12px&quot;);   // 12
+let n4 = parseFloat(&quot;3.5&quot;);  // 3.5
+let max = -Infinity, min = Infinity;
+
+// BOOLEAN
+let ok = false;
+let ok2 = Boolean(&quot;hola&quot;);   // true
+
+// ARRAY
+let a = [];
+let a2 = [1, 2, 3];
+let a3 = new Array(5);       // 5 huecos vacíos
+let a4 = &quot;1,2,3&quot;.split(&quot;,&quot;).map(Number);
+
+// OBJETO
+let o = {};
+let persona = { nombre: &quot;Ana&quot;, edad: 25 };
+persona.nombre;  persona[&quot;edad&quot;];
+
+// DATE (mes 0-11)
+let hoy = new Date();
+let f1 = new Date(2026, 11, 11);          // 11 diciembre 2026
+let f2 = new Date(2026, 11, 11, 18, 30);  // con hora
+let f3 = new Date(&quot;2026-12-11T18:30&quot;);
+let f4 = new Date(0);                     // 1/1/1970 UTC
+let f5 = Date.today();                    // solo con date.js
+
+// EXPRESIÓN REGULAR
+let exp = /tema \d+/gi;
+let exp2 = new RegExp(&quot;tema&quot;, &quot;i&quot;);
+
+// WINDOW y TEMPORIZADORES
+let sub = null;              // luego: sub = window.open(...)
+let intervalo = null;        // luego: intervalo = setInterval(...)
+
+// ELEMENTOS DEL DOCUMENT
+const caja = document.getElementById(&quot;id&quot;);           // uno (o null)
+const lis = document.getElementsByTagName(&quot;li&quot;);      // colección
+const campos = document.getElementsByName(&quot;campo&quot;);   // colección
+// El elemento debe estar ANTES del &lt;script&gt; en el HTML</pre></article><article><h3>Plantilla de examen (formulario + innerHTML)</h3><button>Copiar</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Examen&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Tu Nombre&lt;/h1&gt;
+&lt;h2&gt;ejercicio 1&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+  &lt;input type=&quot;text&quot; id=&quot;e1&quot;&gt;
+  &lt;button type=&quot;button&quot; onclick=&quot;f1()&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=&quot;r1&quot;&gt;&lt;/div&gt;
+&lt;script&gt;
+function f1() {
+  let v = document.getElementById(&quot;e1&quot;).value;
+  document.getElementById(&quot;r1&quot;).innerHTML = &quot;Valor: &quot; + v;
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></article><article><h3>Entradas, números, arrays, Boolean</h3><button>Copiar</button><pre>let txt = prompt(&quot;Texto:&quot;);
+let n = parseInt(txt);        // entero
+let d = parseFloat(txt);      // decimal
+if (isNaN(n)) alert(&quot;No es un número&quot;);
+let ok = confirm(&quot;¿Estás de acuerdo?&quot;);   // true / false
+
+// Falso: false, 0, &quot;&quot;, null, undefined, NaN. Todo lo demás es true
+Boolean(&quot;&quot;);      // false
+Boolean(&quot;false&quot;); // true
+
+let a = [1, 2, 3];
+for (let i = 0; i &lt; a.length; i++) { }
+for (let x of a) { }
+a.push(4); a.pop(); a.shift(); a.unshift(0);
+a.join(&quot;-&quot;); a.map(x =&gt; x * 2); a.filter(x =&gt; x &gt; 1);</pre></article><h2 id="s1">1. String</h2><article><h3>Todos los métodos</h3><button>Copiar</button><pre>let s = &quot;Hola mundo&quot;;
+s.length                        // 10
+s.charAt(Math.floor(s.length / 2))   // carácter central
+s.charCodeAt(0)                 // código Unicode: 72
+String.fromCharCode(72)         // &quot;H&quot;
+s.concat(&quot; &quot;, &quot;adiós&quot;)          // unir (o con +)
+s.indexOf(&quot;o&quot;)                  // primera posición: 1  (-1 si no está)
+s.lastIndexOf(&quot;o&quot;)              // última: 9
+s.search(&quot;mun&quot;)                 // 5
+s.includes(&quot;mun&quot;)               // true
+s.startsWith(&quot;Ho&quot;); s.endsWith(&quot;do&quot;);
+s.replace(&quot;mundo&quot;, &quot;clase&quot;)     // solo la primera
+s.replaceAll(&quot;o&quot;, &quot;0&quot;)          // todas
+s.slice(0, s.length / 2)        // (inicio, fin) admite negativos
+s.substring(2, 5)               // (inicio, fin)  &quot;la &quot;
+s.substr(2, 5)                  // (inicio, cantidad) obsoleto
+s.split(&quot; &quot;)                    // [&quot;Hola&quot;,&quot;mundo&quot;]
+s.toUpperCase(); s.toLowerCase();
+&quot;  a &quot;.trim()                   // &quot;a&quot;
+&quot;7&quot;.padStart(3, &quot;0&quot;)            // &quot;007&quot;
+&quot;ab&quot;.padEnd(5, &quot;.&quot;)             // &quot;ab...&quot;</pre></article><article><h3>Mostrar el Unicode de cada letra</h3><button>Copiar</button><pre>let r = &quot;&quot;;
+for (let c of s) r += c + &quot; = &quot; + c.charCodeAt(0) + &quot;&lt;br&gt;&quot;;</pre></article><article><h3>match() con expresión regular</h3><button>Copiar</button><pre>let cadena = &quot;Los temas son tema 1, tema 3 y tema 5&quot;;
+let hallado = cadena.match(/(tema \d+)/i);   // i = ignora mayúsculas
+// hallado[0] y hallado[1] = &quot;tema 1&quot;  (null si no hay nada)
+cadena.match(/tema \d+/gi);    // g = todas: [&quot;tema 1&quot;,&quot;tema 3&quot;,&quot;tema 5&quot;]</pre></article><article><h3>Resaltar en negrita / li-m-on</h3><button>Copiar</button><pre>let buscar = &quot;m&quot;, texto = &quot;limon&quot;;
+texto.split(buscar).join(&quot;&lt;b&gt;&quot; + buscar + &quot;&lt;/b&gt;&quot;);  // negrita
+texto.split(buscar).join(&quot;-&quot; + buscar + &quot;-&quot;);       // li-m-on</pre></article><article><h3>Capitalizar, limpiar, recortar</h3><button>Copiar</button><pre>function capitalizar(t) {
+  return t.trim().toLowerCase().split(&quot; &quot;)
+    .map(p =&gt; p.charAt(0).toUpperCase() + p.slice(1))
+    .join(&quot; &quot;);
+}
+let corto = desc.length &gt; 50 ? desc.slice(0, 50) + &quot;...&quot; : desc;</pre></article><h2 id="s2">2. Template literals (backticks)</h2><article><h3>Variables, multilínea, tarjeta y lista</h3><button>Copiar</button><pre>let nombre = &quot;Ana&quot;, edad = 25, intereses = [&quot;viajes&quot;, &quot;fotos&quot;];
+let html = `
+  &lt;div class=&quot;tarjeta&quot;&gt;
+    &lt;h2&gt;${nombre}&lt;/h2&gt;
+    &lt;p&gt;Edad: ${edad} (el año que viene ${edad + 1})&lt;/p&gt;
+    &lt;ul&gt;${intereses.map(i =&gt; `&lt;li&gt;${i}&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;
+  &lt;/div&gt;`;
+document.getElementById(&quot;r1&quot;).innerHTML = html;
+// Comillas &#x27; y &quot; no permiten ${} ni multilínea</pre></article><article><h3>Tabla de usuarios y email</h3><button>Copiar</button><pre>let usuarios = [&quot;   ana &quot;, &quot;PEDRO&quot;, &quot;maria   &quot;];
+let lista = `&lt;ul&gt;${usuarios.map(u =&gt; `&lt;li&gt;${capitalizar(u)}&lt;/li&gt;`).join(&quot;&quot;)}&lt;/ul&gt;`;
+let correo = `Hola ${capitalizar(&quot;  juan pérez &quot;)}, tu pedido ${producto} se enviará el ${fecha}.`;
+correo.toUpperCase();</pre></article><article><h3>Tagged template</h3><button>Copiar</button><pre>function etiqueta(strings, ...values) {
+  // strings: trozos de texto, values: lo que va en ${}
+  return strings[0] + values[0] + strings[1];
+}
+etiqueta`Hola ${nombre}!`;</pre></article><h2 id="s3">3. Number</h2><article><h3>Formatos y bases</h3><button>Copiar</button><pre>let num = 1234.5678;
+num.toString(2); num.toString(8); num.toString(16);   // bases
+num.toExponential()        // notación exponencial
+num.toFixed(10)            // 10 decimales
+num.toPrecision(8)         // 8 cifras en total
+num.toLocaleString(&quot;es-ES&quot;, {style:&quot;currency&quot;, currency:&quot;EUR&quot;})  // euros
+num.toLocaleString(&quot;ja-JP&quot;, {style:&quot;currency&quot;, currency:&quot;JPY&quot;})  // yenes
+num.toLocaleString(&quot;es-ES&quot;, {minimumFractionDigits:3})
+num.toLocaleString(&quot;es-ES&quot;, {minimumFractionDigits:3, maximumFractionDigits:3})
+num.toLocaleString(&quot;en-IN&quot;, {maximumSignificantDigits:3})
+Number(&quot;12&quot;); Number.isInteger(5); parseInt(&quot;FF&quot;, 16);   // 255</pre></article><h2 id="s4">4. Math</h2><article><h3>Constantes, redondeo, logaritmos, trigonometría</h3><button>Copiar</button><pre>Math.PI; Math.E; Math.LN2; Math.LN10; Math.LOG2E; Math.LOG10E;
+Math.ceil(4.2)   // techo 5
+Math.floor(4.8)  // suelo 4
+Math.round(4.5)  // redondeo 5
+Math.round(x * 10) / 10          // 1 decimal
+Math.sqrt(x); Math.pow(x, 2); x ** 2; Math.abs(x);
+Math.max(a, b, c); Math.min(a, b, c);
+Math.log(x); Math.log2(x); Math.log10(x);
+let rad = grados * Math.PI / 180;     // validar: grados &gt;= 0 &amp;&amp; grados &lt;= 360
+Math.sin(rad); Math.cos(rad); Math.tan(rad);
+Math.asin(x); Math.acos(x); Math.atan(x);   // validar: x &gt;= 0 &amp;&amp; x &lt;= 1</pre></article><article><h3>Aleatorios</h3><button>Copiar</button><pre>Math.round(Math.random() * B)                    // 0..B
+Math.round(Math.random() * (B - A)) + A          // A..B (fórmula de clase)
+Math.floor(Math.random() * (B - A + 1)) + A      // A..B (mismo reparto)</pre></article><article><h3>Círculo, hipotenusa, máximo y mínimo hasta 0</h3><button>Copiar</button><pre>let circ = 2 * Math.PI * radio, area = Math.PI * radio ** 2;
+let h = Math.hypot(c1, c2);
+
+let max = -Infinity, min = Infinity, n;
+do {
+  n = parseFloat(prompt(&quot;Número (0 para salir)&quot;));
+  if (!isNaN(n) &amp;&amp; n != 0) { max = Math.max(max, n); min = Math.min(min, n); }
+} while (n != 0);
+// Aquí el 0 no cuenta; si el profe quiere que cuente, quita &amp;&amp; n != 0</pre></article><article><h3>Ecuación 2º grado y sistema 2x2</h3><button>Copiar</button><pre>let dis = b*b - 4*a*c;   // a distinto de 0
+if (dis &lt; 0) res = &quot;Sin solución real&quot;;
+else res = (-b + Math.sqrt(dis)) / (2*a) + &quot; y &quot; + (-b - Math.sqrt(dis)) / (2*a);
+
+// a1x+b1y=c1 ; a2x+b2y=c2   (Cramer)
+let det = a1*b2 - a2*b1;
+if (det == 0) res = &quot;Sin solución única&quot;;
+else res = &quot;x=&quot; + (c1*b2 - c2*b1)/det + &quot; y=&quot; + (a1*c2 - a2*c1)/det;</pre></article><article><h3>Áreas y volúmenes</h3><button>Copiar</button><pre>// figura = cubo | esfera | cilindro | cono
+if (figura == &quot;cubo&quot;)     { area = 6*l*l;               vol = l**3; }
+if (figura == &quot;esfera&quot;)   { area = 4*Math.PI*r*r;       vol = 4/3*Math.PI*r**3; }
+if (figura == &quot;cilindro&quot;) { area = 2*Math.PI*r*(r+h);   vol = Math.PI*r*r*h; }
+if (figura == &quot;cono&quot;)     { area = Math.PI*r*(r+Math.hypot(r,h)); vol = Math.PI*r*r*h/3; }</pre></article><article><h3>pH con color</h3><button>Copiar</button><pre>let H = parseFloat(prompt(&quot;Concentración de iones H+&quot;, &quot;0.001&quot;));
+let ph = -Math.log10(H);                 // 0.001 -&gt; 3
+let tipo = ph &lt; 7 ? &quot;ácida&quot; : ph &gt; 7 ? &quot;básica&quot; : &quot;neutra&quot;;
+let color = `hsl(${ph / 14 * 240}, 100%, 50%)`;   // rojo -&gt; azul
+document.getElementById(&quot;r1&quot;).innerHTML =
+ `&lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;td style=&quot;background:${color}&quot;&gt;pH ${ph.toFixed(2)} ${tipo}&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;`;</pre></article><h2 id="s5">5. Date</h2><article><h3>Crear, leer y formatear</h3><button>Copiar</button><pre>let hoy = new Date();
+let f = new Date(2023, 10, 6);        // a mano: mes 0-11
+let g = new Date(&quot;11/06/2023&quot;);       // mes/día/año
+let t = new Date(Date.now());
+f.getFullYear(); f.getMonth(); f.getDate(); f.getDay();  // getDay: 0=domingo
+f.getHours(); f.getMinutes(); f.getSeconds(); f.getTime();
+f.setDate(f.getDate() + 10);          // sumar días
+hoy.toLocaleDateString(&quot;es-ES&quot;); hoy.toLocaleTimeString(&quot;es-ES&quot;);</pre></article><article><h3>Tiempo transcurrido y días vivo</h3><button>Copiar</button><pre>// &lt;input type=&quot;date&quot; id=&quot;nac&quot;&gt;
+let nac = new Date(document.getElementById(&quot;nac&quot;).value);
+let ms = Date.now() - nac.getTime();
+let seg = Math.floor(ms / 1000);
+let horas = Math.floor(ms / (1000*60*60));
+let dias = Math.floor(ms / (1000*60*60*24));
+let anios = Math.floor(dias / 365.25);</pre></article><article><h3>Esperanza de vida</h3><button>Copiar</button><pre>const vida = {             // [media, hombre, mujer]
+  japon:[84.3,81.5,86.9], suiza:[83.4,81.8,85.1], españa:[83.2,80.7,85.7],
+  italia:[83.0,80.9,84.9], irak:[72.4,69.9,75.0],
+  guinea:[62.2,60.9,63.6], somalia:[56.5,54.0,59.2] };
+let pais = prompt(&quot;País&quot;).toLowerCase();
+let sexo = prompt(&quot;hombre o mujer&quot;).toLowerCase();
+let anio = parseInt(prompt(&quot;Año de nacimiento&quot;));
+if (vida[pais]) {
+  let esperanza = vida[pais][sexo == &quot;hombre&quot; ? 1 : sexo == &quot;mujer&quot; ? 2 : 0];
+  let quedan = esperanza - (new Date().getFullYear() - anio);
+  alert(&quot;Te quedan &quot; + quedan.toFixed(1) + &quot; años&quot;);
+} else alert(&quot;País no válido&quot;);</pre></article><h2 id="s6">6. date.js</h2><article><h3>Cargar y funciones</h3><button>Copiar</button><pre>&lt;script src=&quot;date.js&quot;&gt;&lt;/script&gt;
+&lt;!-- o: https://cdnjs.cloudflare.com/ajax/libs/datejs/1.0/date.min.js --&gt;
+
+Date.today()                      // hoy a las 00:00
+Date.today().next().friday()      // próximo viernes
+Date.today().last().monday()      // lunes anterior
+new Date().next().march()
+new Date().last().week()          // hace una semana
+Date.today().is().friday()        // true/false  (.fri())
+Date.today().is().november()      // (.nov())
+Date.today().is().weekday()
+Date.today().addDays(1); Date.today().addMonths(-3);
+Date.today().add(1).day(); Date.today().add(-3).months();
+(1).day().fromNow(); (3).months().ago(); n.months().fromNow();
+Date.monday(); Date.mon(); Date.march(); Date.mar();
+Date.today().first().thursday(); Date.today().second().thursday();
+Date.march().third().thursday(); Date.october().fourth().sunday();
+Date.today().fifth().sunday(); Date.october().final().sunday();
+Date.january().first().monday(); Date.december().final().friday();
+Date.today().at(&quot;6:15pm&quot;); Date.today().at({hour:18, minute:15});
+Date.today().set({month:1, day:20, hour:20, minute:30});   // month 1 = febrero
+fecha.toString(&quot;dd/MM/yyyy HH:mm&quot;)</pre></article><article><h3>Ejercicios típicos resueltos</h3><button>Copiar</button><pre>Date.today()                                  // hoy
+Date.today().next().monday()                  // próximo lunes
+Date.today().at({hour:23, minute:0})          // hoy 23:00
+Date.today().addYears(1)                      // dentro de un año
+Date.today().set({day:1, month:4}).set({day:15})   // cumple (15 mayo: cambia)
+Date.today().addMonths(1).moveToNthOccurrence(1, 1)  // 1er lunes mes que viene
+Date.today().is().friday()                    // ¿es viernes?
+Date.today().addMonths(-1).is().september()   // ¿hace un mes fue septiembre?
+Date.today().addDays(-1)                      // ayer
+Date.today().addMonths(-1).moveToNthOccurrence(2, 2)  // 2º martes mes pasado</pre></article><h2 id="s7">7. window</h2><article><h3>Abrir, cerrar, comprobar</h3><button>Copiar</button><pre>let sub;
+function abrir() {
+  let ancho = prompt(&quot;Ancho&quot;, 600), alto = prompt(&quot;Alto&quot;, 400);
+  sub = window.open(&quot;nueva.html&quot;, &quot;nueva&quot;, `height=${alto},width=${ancho}`);
+}
+function cerrar() { if (sub) sub.close(); }
+function comprobar() {
+  document.getElementById(&quot;r1&quot;).innerHTML =
+    (!sub || sub.closed) ? &quot;Cerrada&quot; : &quot;Abierta&quot;;
+}</pre></article><article><h3>Abrir URL y propiedades / alertas</h3><button>Copiar</button><pre>let v = window.open(prompt(&quot;URL&quot;, &quot;https://&quot;), &quot;otra&quot;);
+// defaultStatus (obsoleto, undefined), length (nº frames), location, name
+// Si la URL es de otro dominio, solo deja leer length
+window.name; window.length; window.location.href;
+
+alert(&quot;ALERTA Te están robando el banco&quot;);
+let r = confirm(&quot;¿Estás de acuerdo?&quot;) ? &quot;De acuerdo&quot; : &quot;No&quot;;</pre></article><article><h3>Reloj, setInterval, setTimeout</h3><button>Copiar</button><pre>let id = setInterval(() =&gt; {
+  document.getElementById(&quot;r1&quot;).innerHTML = new Date().toLocaleTimeString();
+}, 1000);
+clearInterval(id);
+let t = setTimeout(funcion, 3000); clearTimeout(t);   // una sola vez
+setInterval(dihola, 500, &quot;valor&quot;);   // 3er parámetro = argumento</pre></article><article><h3>Cambiar colores (intervalo y colores en un prompt)</h3><button>Copiar</button><pre>let timer;
+function start() {
+  let [ms, c1, c2] = prompt(&quot;ms,color1,color2&quot;, &quot;500,yellow,pink&quot;).split(&quot;,&quot;);
+  clearInterval(timer);
+  let uno = false;
+  timer = setInterval(() =&gt; {
+    uno = !uno;
+    document.body.style.backgroundColor = uno ? c1 : c2;
+  }, Number(ms));
+}
+function stop() { clearInterval(timer); }</pre></article><h2 id="s8">8. location y navigator</h2><article><h3>location</h3><button>Copiar</button><pre>location.hash; location.host; location.hostname; location.href;
+location.pathname; location.port; location.protocol; location.search;
+
+location.assign(url);    // carga y SE PUEDE volver atrás
+location.replace(url);   // carga y NO se puede volver (borra del historial)
+location.reload();       // recarga
+
+// &lt;input id=&quot;url&quot;&gt;&lt;button onclick=&quot;ir()&quot;&gt;Ir&lt;/button&gt;
+function ir() { location.assign(document.getElementById(&quot;url&quot;).value); }</pre></article><article><h3>navigator</h3><button>Copiar</button><pre>navigator.appCodeName; navigator.appName; navigator.appVersion;
+navigator.cookieEnabled; navigator.platform; navigator.userAgent;
+navigator.language; navigator.onLine;</pre></article><article><h3>Geolocalización + mapa en iframe con zoom</h3><button>Copiar</button><pre>&lt;p id=&quot;demo&quot;&gt;&lt;/p&gt;
+&lt;button onclick=&quot;zoom(1)&quot;&gt;+&lt;/button&gt; &lt;button onclick=&quot;zoom(-1)&quot;&gt;-&lt;/button&gt;
+&lt;iframe id=&quot;mapa&quot; width=&quot;500&quot; height=&quot;400&quot;&gt;&lt;/iframe&gt;
+&lt;script&gt;
+let lat = 36.643675, lon = -4.4902875, z = 15;
+function pintar() {
+  document.getElementById(&quot;mapa&quot;).src =
+    `https://maps.google.com/maps?q=${lat},${lon}&amp;z=${z}&amp;output=embed`;
+}
+function zoom(d) { z += d; pintar(); }
+navigator.geolocation.getCurrentPosition(p =&gt; {
+  lat = p.coords.latitude; lon = p.coords.longitude;
+  document.getElementById(&quot;demo&quot;).innerHTML = &quot;Lat: &quot; + lat + &quot;&lt;br&gt;Lon: &quot; + lon;
+  pintar();
+}, e =&gt; { document.getElementById(&quot;demo&quot;).innerHTML = e.message; pintar(); });
+&lt;/script&gt;
+&lt;!-- assign sobre el iframe: --&gt;
+document.getElementById(&quot;mapa&quot;).contentWindow.location.assign(url);</pre></article><h2 id="s9">9. document y frames</h2><article><h3>Colecciones con bucle</h3><button>Copiar</button><pre>let r = &quot;&quot;;
+for (let e of document.links)       r += &quot;Link: &quot; + e.href + &quot;&lt;br&gt;&quot;;
+for (let e of document.anchors)     r += &quot;Ancla: &quot; + e.name + &quot;&lt;br&gt;&quot;;   // obsoleto
+for (let e of document.forms)       r += &quot;Form: &quot; + e.id + &quot;&lt;br&gt;&quot;;
+for (let e of document.images)      r += &quot;Img: &quot; + e.src + &quot;&lt;br&gt;&quot;;
+for (let e of document.scripts)     r += &quot;Script: &quot; + e.src + &quot;&lt;br&gt;&quot;;
+for (let e of document.styleSheets) r += &quot;CSS: &quot; + e.href + &quot;&lt;br&gt;&quot;;
+for (let c of document.cookie.split(&quot;;&quot;)) r += &quot;Cookie: &quot; + c + &quot;&lt;br&gt;&quot;;
+// document.applets ya no existe
+document.getElementById(&quot;r1&quot;).innerHTML = r;</pre></article><article><h3>Propiedades y cambiar título</h3><button>Copiar</button><pre>document.domain; document.lastModified; document.readyState;
+document.referrer; document.title; document.URL;
+
+let antiguo = document.title;
+document.title = prompt(&quot;Nuevo título&quot;);
+document.getElementById(&quot;r1&quot;).innerHTML = `Antes: ${antiguo}&lt;br&gt;Ahora: ${document.title}`;</pre></article><article><h3>Acceder a elementos</h3><button>Copiar</button><pre>document.getElementById(&quot;id&quot;).innerHTML = &quot;texto&quot;;
+document.getElementById(&quot;caja&quot;).value;                 // inputs
+document.getElementsByName(&quot;etiqueta&quot; + num)[0].value;
+document.getElementsByName(&quot;etiquetaARellenar1&quot;)[0].value = nombre;  // en input: value
+let li = document.getElementsByTagName(&quot;li&quot;);
+document.getElementById(&quot;r1&quot;).innerHTML = li[num - 1].innerHTML;
+let et = prompt(&quot;p, h1, h2 o span&quot;);
+document.getElementsByTagName(et)[0].innerHTML;
+document.querySelector(&quot;.clase&quot;); document.querySelectorAll(&quot;p&quot;);
+document.write(&quot;texto&quot;); document.writeln(&quot;texto&quot;);  // en examen mejor innerHTML</pre></article><article><h3>Imágenes aleatorias y rotar</h3><button>Copiar</button><pre>let h = &quot;&quot;;
+for (let i = 0; i &lt; 5; i++) h += `&lt;img src=&quot;numbers/${Math.floor(Math.random()*10)}.png&quot;&gt;`;
+document.getElementById(&quot;g&quot;).innerHTML = h;
+function rotarDerecha() {
+  let img = document.images, u = img.length - 1, ult = img[u].src;
+  for (let i = u; i &gt; 0; i--) img[i].src = img[i-1].src;
+  img[0].src = ult;
+}
+function rotarIzquierda() {
+  let img = document.images, u = img.length - 1, pri = img[0].src;
+  for (let i = 0; i &lt; u; i++) img[i].src = img[i+1].src;
+  img[u].src = pri;
+}
+// Vale si solo están esas imágenes en la página</pre></article><article><h3>frames / iframe</h3><button>Copiar</button><pre>&lt;iframe name=&quot;marco&quot; id=&quot;marco&quot; src=&quot;pagina.html&quot;&gt;&lt;/iframe&gt;
+window.frames.length; window.frames[&quot;marco&quot;].location.href = &quot;otra.html&quot;;
+document.getElementById(&quot;marco&quot;).src = &quot;otra.html&quot;;
+parent.document.title;     // desde dentro del iframe (mismo dominio)</pre></article><h2 id="s10">10. Examen modelo resuelto</h2><article><h3>Los 8 ejercicios completos (archivo entero)</h3><button>Copiar</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Examen DWEC Tema 3&lt;/title&gt;
+    &lt;!-- Libreria date.js para el ejercicio 4 --&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/datejs/1.0/date.min.js&quot;&gt;&lt;/script&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        img { height: 80px; margin: 3px; }
+        #crono { font-size: 30px; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Tu Nombre&lt;/h1&gt;
+
+&lt;!-- ===================== EJERCICIO 1 ===================== --&gt;
+&lt;h2&gt;ejercicio 1&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+    Año: &lt;input type=&quot;number&quot; id=&quot;anio&quot;&gt;
+    Mes: &lt;input type=&quot;number&quot; id=&quot;mes&quot; min=&quot;1&quot; max=&quot;12&quot;&gt;
+    Día: &lt;input type=&quot;number&quot; id=&quot;dia&quot; min=&quot;1&quot; max=&quot;31&quot;&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;calcularDias()&quot;&gt;Calcular&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=&quot;res1&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 2 ===================== --&gt;
+&lt;h2&gt;ejercicio 2&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;btnCrono&quot; onclick=&quot;cronometro()&quot;&gt;Empezar&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=&quot;crono&quot;&gt;0.0&lt;/div&gt;
+&lt;div id=&quot;res2&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 3 ===================== --&gt;
+&lt;h2&gt;ejercicio 3&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+    Latitud: &lt;input type=&quot;number&quot; id=&quot;latitud&quot; step=&quot;any&quot;&gt;
+    Longitud: &lt;input type=&quot;number&quot; id=&quot;longitud&quot; step=&quot;any&quot;&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;calcularDistancia()&quot;&gt;Calcular distancia&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=&quot;res3&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 4 ===================== --&gt;
+&lt;h2&gt;ejercicio 4&lt;/h2&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;calcularFechas()&quot;&gt;Mostrar fechas&lt;/button&gt;
+&lt;div id=&quot;res4&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 5 ===================== --&gt;
+&lt;h2&gt;ejercicio 5&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+    Números separados por coma: &lt;input type=&quot;text&quot; id=&quot;numeros&quot; placeholder=&quot;1,2,3&quot;&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;pintarNumeros()&quot;&gt;Pintar&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=&quot;res5&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 6 ===================== --&gt;
+&lt;h2&gt;ejercicio 6&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+    Color: &lt;input type=&quot;color&quot; id=&quot;color&quot; onchange=&quot;rgbAHsl()&quot;&gt;
+&lt;/form&gt;
+&lt;div id=&quot;res6&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 7 ===================== --&gt;
+&lt;h2&gt;ejercicio 7&lt;/h2&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;rotarIzquierda()&quot;&gt;Rotar izquierda&lt;/button&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;rotarDerecha()&quot;&gt;Rotar derecha&lt;/button&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;generarImagenes()&quot;&gt;Nuevas imágenes&lt;/button&gt;
+&lt;div id=&quot;galeria&quot;&gt;&lt;/div&gt;
+
+&lt;!-- ===================== EJERCICIO 8 ===================== --&gt;
+&lt;h2&gt;ejercicio 8&lt;/h2&gt;
+&lt;form onsubmit=&quot;return false&quot;&gt;
+    &lt;button type=&quot;button&quot; id=&quot;btnPedir&quot; onclick=&quot;pedirCarta()&quot;&gt;Pedir carta&lt;/button&gt;
+    &lt;button type=&quot;button&quot; id=&quot;btnParar&quot; onclick=&quot;parar()&quot;&gt;Parar&lt;/button&gt;
+&lt;/form&gt;
+&lt;div id=&quot;cartas&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;puntos&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;res8&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;reiniciar&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+// ===================== EJERCICIO 1 =====================
+function calcularDias() {
+    let anio = parseInt(document.getElementById(&quot;anio&quot;).value);
+    let mes = parseInt(document.getElementById(&quot;mes&quot;).value);
+    let dia = parseInt(document.getElementById(&quot;dia&quot;).value);
+
+    if (isNaN(anio) || isNaN(mes) || isNaN(dia)) {
+        document.getElementById(&quot;res1&quot;).innerHTML = &quot;Rellena todos los campos&quot;;
+        return;
+    }
+
+    // Los meses empiezan en 0. Uso UTC para que no afecte el cambio de hora
+    let fecha = Date.UTC(anio, mes - 1, dia);
+    let inicio = Date.UTC(1970, 1, 1); // 1 de febrero de 1970
+
+    // Milisegundos de diferencia pasados a dias
+    let dias = (fecha - inicio) / (1000 * 60 * 60 * 24);
+
+    document.getElementById(&quot;res1&quot;).innerHTML = &quot;Han pasado &quot; + dias + &quot; días desde el 01/02/1970&quot;;
+}
+
+// ===================== EJERCICIO 2 =====================
+let intervalo = null;
+let tiempoInicio = 0;
+
+function cronometro() {
+    if (intervalo == null) {
+        // Arrancar
+        tiempoInicio = Date.now();
+        // Se actualiza cada 100 ms para ver las decimas
+        intervalo = setInterval(function () {
+            let segundos = (Date.now() - tiempoInicio) / 1000;
+            document.getElementById(&quot;crono&quot;).innerHTML = segundos.toFixed(1);
+        }, 100);
+        document.getElementById(&quot;btnCrono&quot;).innerHTML = &quot;Parar&quot;;
+        document.getElementById(&quot;res2&quot;).innerHTML = &quot;&quot;;
+    } else {
+        // Parar
+        clearInterval(intervalo);
+        intervalo = null;
+        let total = Date.now() - tiempoInicio;
+        let segundos = Math.floor(total / 1000);
+        let milisegundos = total % 1000;
+        document.getElementById(&quot;crono&quot;).innerHTML = (total / 1000).toFixed(1);
+        document.getElementById(&quot;res2&quot;).innerHTML = &quot;Transcurridos: &quot; + segundos + &quot; segundos y &quot; + milisegundos + &quot; milisegundos&quot;;
+        document.getElementById(&quot;btnCrono&quot;).innerHTML = &quot;Empezar&quot;;
+    }
+}
+
+// ===================== EJERCICIO 3 =====================
+function calcularDistancia() {
+    let lat = parseFloat(document.getElementById(&quot;latitud&quot;).value);
+    let lon = parseFloat(document.getElementById(&quot;longitud&quot;).value);
+    let salida = document.getElementById(&quot;res3&quot;);
+
+    if (isNaN(lat) || isNaN(lon)) {
+        salida.innerHTML = &quot;Introduce latitud y longitud&quot;;
+        return;
+    }
+    if (!navigator.geolocation) {
+        salida.innerHTML = &quot;El navegador no soporta geolocalización&quot;;
+        return;
+    }
+
+    salida.innerHTML = &quot;Obteniendo tu posición...&quot;;
+
+    navigator.geolocation.getCurrentPosition(function (posicion) {
+        // Diferencia entre mi posicion y el destino
+        let difLat = lat - posicion.coords.latitude;
+        let difLon = lon - posicion.coords.longitude;
+
+        // Pitagoras y 1 grado = 111 km
+        let grados = Math.sqrt(difLat * difLat + difLon * difLon);
+        let km = grados * 111;
+
+        salida.innerHTML = &quot;La distancia aproximada es de &quot; + km.toFixed(2) + &quot; km&quot;;
+    }, function (error) {
+        salida.innerHTML = &quot;No se pudo obtener la posición: &quot; + error.message;
+    });
+}
+
+// ===================== EJERCICIO 4 =====================
+// Dias de la semana en date.js: 0 domingo, 1 lunes, 2 martes...
+// Meses: 0 enero ... 9 octubre
+function formato(fecha) {
+    return fecha.toString(&quot;dd/MM/yyyy&quot;);
+}
+
+function calcularFechas() {
+    let ayer = Date.today().addDays(-1);
+
+    // Segundo martes del mes pasado
+    let martes = Date.today().addMonths(-1).moveToNthOccurrence(2, 2);
+
+    // Primer domingo de octubre de este año
+    let domingo = Date.today().set({ day: 1, month: 9 }).moveToNthOccurrence(0, 1);
+
+    // Primer lunes de enero del año pasado
+    let lunes = Date.today().addYears(-1).set({ day: 1, month: 0 }).moveToNthOccurrence(1, 1);
+
+    let dosAnios = Date.today().addYears(2);
+
+    let maniana = Date.today().addDays(1).set({ hour: 18, minute: 30 });
+
+    document.getElementById(&quot;res4&quot;).innerHTML =
+        &quot;&lt;ol&gt;&quot; +
+        &quot;&lt;li&gt;Ayer: &quot; + formato(ayer) + &quot;&lt;/li&gt;&quot; +
+        &quot;&lt;li&gt;Segundo martes del mes pasado: &quot; + formato(martes) + &quot;&lt;/li&gt;&quot; +
+        &quot;&lt;li&gt;Primer domingo de octubre: &quot; + formato(domingo) + &quot;&lt;/li&gt;&quot; +
+        &quot;&lt;li&gt;Primer lunes del año pasado: &quot; + formato(lunes) + &quot;&lt;/li&gt;&quot; +
+        &quot;&lt;li&gt;Dentro de dos años: &quot; + formato(dosAnios) + &quot;&lt;/li&gt;&quot; +
+        &quot;&lt;li&gt;Mañana a las 18:30: &quot; + maniana.toString(&quot;dd/MM/yyyy HH:mm&quot;) + &quot;&lt;/li&gt;&quot; +
+        &quot;&lt;/ol&gt;&quot;;
+}
+
+// ===================== EJERCICIO 5 =====================
+function pintarNumeros() {
+    // Convierto el texto en un array
+    let lista = document.getElementById(&quot;numeros&quot;).value.split(&quot;,&quot;);
+    let html = &quot;&quot;;
+
+    for (let i = 0; i &lt; lista.length; i++) {
+        let numero = lista[i].trim();
+
+        // Recorro cada cifra (por si escriben 12, 305...)
+        for (let j = 0; j &lt; numero.length; j++) {
+            let cifra = numero.charAt(j);
+            if (cifra &gt;= &quot;0&quot; &amp;&amp; cifra &lt;= &quot;9&quot;) {
+                html += &quot;&lt;img src=&#x27;numbers/&quot; + cifra + &quot;.png&#x27; alt=&#x27;&quot; + cifra + &quot;&#x27;&gt;&quot;;
+            }
+        }
+        html += &quot;&amp;nbsp;&amp;nbsp;&amp;nbsp;&quot;; // separacion entre numeros
+    }
+    document.getElementById(&quot;res5&quot;).innerHTML = html;
+}
+
+// ===================== EJERCICIO 6 =====================
+function rgbAHsl() {
+    let color = document.getElementById(&quot;color&quot;).value; // formato #rrggbb
+
+    // Corto el string y paso de hexadecimal a decimal (valores entre 0 y 1)
+    let r = parseInt(color.substring(1, 3), 16) / 255;
+    let g = parseInt(color.substring(3, 5), 16) / 255;
+    let b = parseInt(color.substring(5, 7), 16) / 255;
+
+    let max = Math.max(r, g, b);
+    let min = Math.min(r, g, b);
+    let h = 0;
+    let s = 0;
+    let l = (max + min) / 2;
+
+    if (max != min) {
+        // Tono
+        if (max == r) {
+            h = (60 * (g - b) / (max - min) + 360) % 360;
+        } else if (max == g) {
+            h = 60 * (b - r) / (max - min) + 120;
+        } else {
+            h = 60 * (r - g) / (max - min) + 240;
+        }
+        // Saturacion
+        if (l &lt;= 0.5) {
+            s = (max - min) / (2 * l);
+        } else {
+            s = (max - min) / (2 - 2 * l);
+        }
+    }
+
+    document.getElementById(&quot;res6&quot;).innerHTML =
+        &quot;RGB(&quot; + Math.round(r * 255) + &quot;, &quot; + Math.round(g * 255) + &quot;, &quot; + Math.round(b * 255) + &quot;)&lt;br&gt;&quot; +
+        &quot;HSL(&quot; + Math.round(h) + &quot;°, &quot; + Math.round(s * 100) + &quot;%, &quot; + Math.round(l * 100) + &quot;%)&quot;;
+}
+
+// ===================== EJERCICIO 7 =====================
+function generarImagenes() {
+    // Entre 4 y 10 imagenes
+    let cantidad = Math.floor(Math.random() * 7) + 4;
+    let html = &quot;&quot;;
+
+    for (let i = 0; i &lt; cantidad; i++) {
+        let n = Math.floor(Math.random() * 10); // 0 a 9
+        html += &quot;&lt;img class=&#x27;girar&#x27; src=&#x27;numbers/&quot; + n + &quot;.png&#x27; alt=&#x27;&quot; + n + &quot;&#x27;&gt;&quot;;
+    }
+    document.getElementById(&quot;galeria&quot;).innerHTML = html;
+}
+
+// Devuelve solo las imagenes de este ejercicio usando document.images
+function imagenesGaleria() {
+    let lista = [];
+    for (let i = 0; i &lt; document.images.length; i++) {
+        if (document.images[i].className == &quot;girar&quot;) {
+            lista.push(document.images[i]);
+        }
+    }
+    return lista;
+}
+
+function rotarDerecha() {
+    let img = imagenesGaleria();
+    let ultimo = img.length - 1;
+    let src = img[ultimo].src; // guardo la ultima
+    let alt = img[ultimo].alt;
+
+    for (let i = ultimo; i &gt; 0; i--) {
+        img[i].src = img[i - 1].src;
+        img[i].alt = img[i - 1].alt;
+    }
+    img[0].src = src;
+    img[0].alt = alt;
+}
+
+function rotarIzquierda() {
+    let img = imagenesGaleria();
+    let ultimo = img.length - 1;
+    let src = img[0].src; // guardo la primera
+    let alt = img[0].alt;
+
+    for (let i = 0; i &lt; ultimo; i++) {
+        img[i].src = img[i + 1].src;
+        img[i].alt = img[i + 1].alt;
+    }
+    img[ultimo].src = src;
+    img[ultimo].alt = alt;
+}
+
+generarImagenes(); // se cargan al abrir la pagina
+
+// ===================== EJERCICIO 8 =====================
+// Cartas de la baraja: las figuras son 10, 11 y 12
+const baraja = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
+let total = 0;
+
+function pedirCarta() {
+    let posicion = Math.floor(Math.random() * baraja.length);
+    let carta = baraja[posicion];
+
+    // Las figuras valen medio punto
+    if (carta &gt;= 10) {
+        total += 0.5;
+    } else {
+        total += carta;
+    }
+
+    document.getElementById(&quot;cartas&quot;).innerHTML +=
+        &quot;&lt;img src=&#x27;cartas/&quot; + carta + &quot;.png&#x27; alt=&#x27;Carta &quot; + carta + &quot;&#x27;&gt;&quot;;
+    document.getElementById(&quot;puntos&quot;).innerHTML = &quot;Puntos: &quot; + total;
+
+    if (total &gt; 7.5) {
+        terminar(false, &quot;Te has pasado de 7.5. Has perdido&quot;);
+    }
+}
+
+function parar() {
+    // Numero de la banca entre 3 y 10
+    let banca = Math.floor(Math.random() * 8) + 3;
+
+    if (total &gt; banca || banca &gt; 7.5) {
+        terminar(true, &quot;La banca tiene &quot; + banca + &quot;. ¡Has ganado!&quot;);
+    } else {
+        terminar(false, &quot;La banca tiene &quot; + banca + &quot;. Has perdido&quot;);
+    }
+}
+
+function terminar(ganado, mensaje) {
+    let imagen = ganado ? &quot;ganar.png&quot; : &quot;perder.png&quot;;
+
+    document.getElementById(&quot;res8&quot;).innerHTML =
+        &quot;&lt;p&gt;&quot; + mensaje + &quot;&lt;/p&gt;&lt;img src=&#x27;cartas/&quot; + imagen + &quot;&#x27; alt=&#x27;&quot; + (ganado ? &quot;Ganas&quot; : &quot;Pierdes&quot;) + &quot;&#x27;&gt;&quot;;
+    document.getElementById(&quot;btnPedir&quot;).disabled = true;
+    document.getElementById(&quot;btnParar&quot;).disabled = true;
+    document.getElementById(&quot;reiniciar&quot;).innerHTML =
+        &quot;&lt;button type=&#x27;button&#x27; onclick=&#x27;reiniciar()&#x27;&gt;Reiniciar&lt;/button&gt;&quot;;
+}
+
+function reiniciar() {
+    total = 0;
+    document.getElementById(&quot;cartas&quot;).innerHTML = &quot;&quot;;
+    document.getElementById(&quot;puntos&quot;).innerHTML = &quot;&quot;;
+    document.getElementById(&quot;res8&quot;).innerHTML = &quot;&quot;;
+    document.getElementById(&quot;reiniciar&quot;).innerHTML = &quot;&quot;;
+    document.getElementById(&quot;btnPedir&quot;).disabled = false;
+    document.getElementById(&quot;btnParar&quot;).disabled = false;
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre></article>
+<script>
+document.querySelectorAll("article button").forEach(b => b.onclick = () => {
+  const t = b.parentElement.querySelector("pre").textContent;
+  const viejo = () => { const a = document.createElement("textarea"); a.value = t;
+    document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).catch(viejo); else viejo();
+  b.innerHTML = "Copiado"; setTimeout(() => b.innerHTML = "Copiar", 1000);
+});
+document.getElementById("q").oninput = e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll("article").forEach(a => a.hidden = !a.textContent.toLowerCase().includes(q));
+};
+</script></body></html>
