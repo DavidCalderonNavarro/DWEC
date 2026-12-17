@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5</title>
+</head>
+
+<body>
+
+    <div id="contenedor">
+        <p>Texto 1</p>
+        <p>Texto 2</p>
+    </div>
+
+    <script>
+
+        var coleccion = document.getElementById("contenedor");
+
+        var coleccion = contenedor.childNodes;
+
+        console.log("Número de nodos: " + coleccion.length);
+
+        for (let i = 0; i < coleccion.length; i++) {
+
+            console.log("Nodo " + i + ": " + coleccion[i].nodeType);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

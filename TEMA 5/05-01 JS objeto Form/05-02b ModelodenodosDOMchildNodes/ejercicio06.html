@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 6</title>
+</head>
+
+<body>
+
+    <h2>Selecciona una fruta</h2>
+
+    <select id="frutas"></select>
+
+    <h2>Lista de frutas</h2>
+
+    <ul id="lista"></ul>
+
+    <script>
+
+        const frutas = ["Manzana", "Plátano", "Naranja", "Pera"];
+
+        const select = document.getElementById("frutas");
+
+        const lista = document.getElementById("lista");
+
+        frutas.forEach(function (fruta) {
+
+            const opcion = document.createElement("option");
+
+            opcion.text = fruta;
+            opcion.value = fruta;
+
+            select.appendChild(opcion);
+
+            const elemento = document.createElement("li");
+
+            elemento.textContent = fruta;
+
+            lista.appendChild(elemento);
+
+        });
+
+        const nodos = lista.childNodes;
+
+        for (let i = 0; i < nodos.length; i++) {
+
+            if (nodos[i].nodeType === 3) {
+
+                nodos[i].nodeValue = "Opcion modificada";
+
+                break;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

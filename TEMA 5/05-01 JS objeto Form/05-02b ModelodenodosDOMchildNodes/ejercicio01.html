@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <button onclick="ponerParrafo()">Pulsa para añadir una frase</button>
+
+    <script>
+
+        function ponerParrafo() {
+
+            var elemento = document.createElement('p');
+            var texto = document.createTextNode('Nuevo parrafo al final del body');
+            elemento.appendChild(texto);
+            document.getElementById("parrafo").appendChild(elemento);
+
+        }
+
+    </script>
+
+    <p id="parrafo"></p>
+
+</body>
+
+</html>

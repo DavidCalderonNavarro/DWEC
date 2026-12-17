@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen DWEC Tema 4 - Resuelto (versión fácil)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f2f5f9;
+      color: #202938;
+      font: 16px/1.5 system-ui, Arial, sans-serif;
+    }
+
+    header,
+    main {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    header {
+      padding: 28px 22px 10px;
+    }
+
+    main {
+      padding: 0 22px 50px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+    }
+
+    .intro,
+    .exercise {
+      background: white;
+      border: 1px solid #dce3ec;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+
+    .exercise {
+      scroll-margin-top: 15px;
+    }
+
+    .workspace {
+      background: #f8fafc;
+      border: 1px dashed #9aa8b8;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    .output {
+      margin-top: 10px;
+      padding: 12px;
+      background: white;
+      border: 1px solid #dce3ec;
+      border-radius: 7px;
+      min-height: 42px;
+      overflow-wrap: anywhere;
+    }
+
+    label {
+      display: inline-block;
+      margin: 7px 12px 7px 0;
+    }
+
+    input,
+    button {
+      font: inherit;
+      padding: 7px 10px;
+      border: 1px solid #aeb9c8;
+      border-radius: 6px;
+    }
+
+    input[type=number] {
+      width: 115px;
+    }
+
+    button {
+      background: #244f82;
+      color: white;
+      border: 0;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+    }
+
+    .small {
+      color: #596779;
+      font-size: .92rem;
+    }
+
+    .error {
+      color: #b42318;
+      font-weight: 600;
+    }
+
+    code {
+      background: #eef2f7;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    table.pascal {
+      border-collapse: collapse;
+      margin: 8px auto;
+    }
+
+    table.pascal td {
+      border: 1px solid #9aa8b8;
+      padding: 4px 14px;
+      text-align: center;
+      min-width: 42px;
+      background: white;
+    }
+
+    table.pascal td.diag {
+      background: #ffd7b0;
+      font-weight: 700;
+    }
+
+    .triangulo {
+      text-align: center;
+      font-family: ui-monospace, Consolas, monospace;
+      margin: 8px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      button {
+        display: none;
+      }
+
+      .exercise {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Examen DWEC Tema 4 – Tu nombre y apellidos</h1>
+    <p class="small">Versión fácil: bucles <code>for</code> y funciones sencillas. Solo se usan métodos funcionales
+      (<code>map</code>, <code>reduce</code>, <code>sort</code>) en los ejercicios 4 al 8, porque el enunciado lo exige.
+      Salidas con <code>innerHTML</code>, entradas con <code>input</code>.</p>
+  </header>
+  <main>
+
+    <section class="intro">
+      <h2>Notas sobre el enunciado</h2>
+      <ul>
+        <li><strong>Ejercicio 2:</strong> no tenía el archivo <code>Ejercicio2.html</code>, así que uso como ejemplo el
+          área de un rectángulo.</li>
+        <li><strong>Ejercicio 3:</strong> algunos resultados de ejemplo del enunciado tienen errores (por ejemplo, falta
+          el 4 en la parte c). Se implementa la definición correcta de unión y de elementos no comunes.</li>
+        <li><strong>Ejercicio 5:</strong> el ejemplo del enunciado tiene un error de cálculo; con
+          <code>[1,3,2,2,1]</code> sale 47.</li>
+        <li>Las listas se escriben separadas por comas.</li>
+      </ul>
+    </section>
+
+    <script>
+      /////////////////////// Utilidades comunes //////////////////////////////////////////////////////////////////////////////
+
+      // Cambia < y > para que lo que escriba el usuario no se interprete como HTML
+      function esc(texto) {
+        texto = String(texto);
+        texto = texto.replace(/&/g, "&amp;");
+        texto = texto.replace(/</g, "&lt;");
+        texto = texto.replace(/>/g, "&gt;");
+        return texto;
+      }
+
+      // Convierte el texto "1, 2, 3" en el array [1, 2, 3]. Ignora lo que no sea un número.
+      function listaNumeros(texto) {
+        let partes = texto.split(",");
+        let numeros = [];
+        for (let i = 0; i < partes.length; i++) {
+          let parte = partes[i].trim();
+          if (parte !== "" && !isNaN(parte)) {
+            numeros.push(Number(parte));
+          }
+        }
+        return numeros;
+      }
+
+      // Convierte el texto "hola, adios" en el array ["hola", "adios"]. Ignora los vacíos.
+      function listaPalabras(texto) {
+        let partes = texto.split(",");
+        let palabras = [];
+        for (let i = 0; i < partes.length; i++) {
+          let parte = partes[i].trim();
+          if (parte !== "") {
+            palabras.push(parte);
+          }
+        }
+        return palabras;
+      }
+
+      // Muestra un array de números como [1,2,3]
+      function mostrarArray(array) {
+        return "[" + array.join(",") + "]";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 1. Arrays (0,75 puntos)</h2>
+      <p>Crea una función que reciba un número <strong>indeterminado</strong> de arrays de tamaños
+        <strong>distintos</strong>: <code>ej1Mezclar(array1, array2)</code>, que los mezcle y los muestre en la web.</p>
+      <ul>
+        <li><code>ej1Mezclar(array1, array2)</code> → <code>[1,6,2,7,4,1,5]</code></li>
+        <li><code>ej1Mezclar(array1, array2, array3)</code> → <code>[1,6,100,2,7,4,1,5]</code></li>
+      </ul>
+      <div class="workspace">
+        <form id="form1">
+          <label>Arrays (separados por «;») <input type="text" id="arrays1" value="1,2,4,5 ; 6,7,1 ; 100"
+              size="40"></label>
+          <button type="submit">Mezclar</button>
+        </form>
+        <div id="salida1" class="output">Introduce varios arrays.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 1 //////////////////////////////////////////////////////////////////////////////
+
+      // "arguments" contiene todos los parámetros que se le pasen a la función, sean los que sean.
+      function ej1Mezclar() {
+        let mezcla = [];
+
+        // 1. Buscamos el tamaño del array más largo
+        let maximo = 0;
+        for (let i = 0; i < arguments.length; i++) {
+          if (arguments[i].length > maximo) {
+            maximo = arguments[i].length;
+          }
+        }
+
+        // 2. Para cada posición (0, 1, 2...) cogemos el elemento de cada array, si existe
+        for (let posicion = 0; posicion < maximo; posicion++) {
+          for (let k = 0; k < arguments.length; k++) {
+            if (posicion < arguments[k].length) {
+              mezcla.push(arguments[k][posicion]);
+            }
+          }
+        }
+        return mezcla;
+      }
+
+      document.getElementById("form1").addEventListener("submit", ejercicio1);
+      function ejercicio1(event) {
+        event.preventDefault();
+        let salida = document.getElementById("salida1");
+
+        // Separamos los arrays por ";" y convertimos cada trozo en un array de números
+        let trozos = document.getElementById("arrays1").value.split(";");
+        let arrays = [];
+        for (let i = 0; i < trozos.length; i++) {
+          let numeros = listaNumeros(trozos[i]);
+          if (numeros.length > 0) {
+            arrays.push(numeros);
+          }
+        }
+
+        if (arrays.length === 0) {
+          salida.innerHTML = '<span class="error">Introduce al menos un array con números.</span>';
+          return;
+        }
+
+        // Los tres puntos (...) pasan cada array del listado como un parámetro distinto
+        let resultado = ej1Mezclar(...arrays);
+
+        let llamada = [];
+        for (let i = 0; i < arrays.length; i++) {
+          llamada.push(mostrarArray(arrays[i]));
+        }
+        salida.innerHTML = "ej1Mezclar(" + llamada.join(", ") + ")<br><strong>→ " + mostrarArray(resultado) + "</strong>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 2. Funciones (0,75 puntos)</h2>
+      <p>Crea en el documento la función propuesta de cinco maneras diferentes:</p>
+      <ul>
+        <li>tradicional</li>
+        <li>anónima asignada a una variable</li>
+        <li>anónima autoejecutable</li>
+        <li>anónima en forma flecha asignada a una variable</li>
+        <li>anónima flecha con parámetros</li>
+      </ul>
+      <p class="small">Función de ejemplo: área de un rectángulo (base × altura).</p>
+      <div class="workspace">
+        <form id="form2">
+          <label>Base <input type="number" id="base2" step="any" value="5" required></label>
+          <label>Altura <input type="number" id="altura2" step="any" value="3" required></label>
+          <button type="submit">Calcular</button>
+        </form>
+        <div id="salida2" class="output">Introduce base y altura.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 2 //////////////////////////////////////////////////////////////////////////////
+
+      let base2 = 0;
+      let altura2 = 0;
+
+      // 1. Tradicional: function + nombre
+      function areaTradicional(b, h) {
+        return b * h;
+      }
+
+      // 2. Anónima asignada a una variable: function sin nombre guardada en una variable
+      let areaAnonima = function (b, h) {
+        return b * h;
+      };
+
+      // 4. Flecha asignada a una variable (sin parámetros: usa las variables base2 y altura2)
+      let areaFlecha = () => base2 * altura2;
+
+      // 5. Flecha con parámetros
+      let areaFlechaParametros = (b, h) => b * h;
+
+      document.getElementById("form2").addEventListener("submit", ejercicio2);
+      function ejercicio2(event) {
+        event.preventDefault();
+        base2 = parseFloat(document.getElementById("base2").value);
+        altura2 = parseFloat(document.getElementById("altura2").value);
+        let salida = document.getElementById("salida2");
+
+        if (isNaN(base2) || isNaN(altura2)) {
+          salida.innerHTML = '<span class="error">Base y altura deben ser números.</span>';
+          return;
+        }
+
+        // 3. Anónima autoejecutable: se escribe entre paréntesis y se ejecuta al momento con ( )
+        let resultadoAutoejecutable = (function (b, h) {
+          return b * h;
+        })(base2, altura2);
+
+        salida.innerHTML =
+          "<ol>" +
+          "<li>Tradicional: <strong>" + areaTradicional(base2, altura2) + "</strong></li>" +
+          "<li>Anónima asignada a una variable: <strong>" + areaAnonima(base2, altura2) + "</strong></li>" +
+          "<li>Anónima autoejecutable: <strong>" + resultadoAutoejecutable + "</strong></li>" +
+          "<li>Flecha asignada a una variable: <strong>" + areaFlecha() + "</strong></li>" +
+          "<li>Flecha con parámetros: <strong>" + areaFlechaParametros(base2, altura2) + "</strong></li>" +
+          "</ol>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 3. Conjuntos (1,75 puntos)</h2>
+      <ol type="a">
+        <li>Crea una función <code>crearConjunto</code> que, dado un número <strong>indeterminado</strong> de
+          parámetros, devuelva un array sin elementos repetidos.</li>
+        <li>Añade una función <code>unirConjuntos</code> que una ambos conjuntos eliminando los repetidos.</li>
+        <li>Añade una función <code>disjuntosConjuntos</code> que una ambos conjuntos eliminando los que están en ambos.
+        </li>
+        <li>Añade una función <code>mostrarConjunto()</code> que muestre como un string el array.</li>
+      </ol>
+      <p class="small">Se usa el objeto <code>Set</code> (un conjunto: no admite repetidos) y su método
+        <code>has</code>.</p>
+      <div class="workspace">
+        <form id="form3">
+          <label>Lista con repetidos <input type="text" id="lista3" value="7,2,3,4,555,5,5,5,5,5,5,5,5,3,3,3,1,1,1"
+              size="40"></label><br>
+          <label>Conjunto A <input type="text" id="conjuntoA3" value="7,2,3,6,5,1" size="22"></label>
+          <label>Conjunto B <input type="text" id="conjuntoB3" value="7,2,3,4,5,1,10,9" size="22"></label>
+          <button type="submit">Calcular</button>
+        </form>
+        <div id="salida3" class="output">Introduce las listas.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 3 //////////////////////////////////////////////////////////////////////////////
+
+      // a) Un Set no guarda repetidos. Con "arguments" aceptamos cualquier número de parámetros.
+      function crearConjunto() {
+        let conjunto = new Set();
+        for (let i = 0; i < arguments.length; i++) {
+          conjunto.add(arguments[i]);   // si ya estaba, no lo añade
+        }
+        return Array.from(conjunto);    // lo pasamos de Set a array
+      }
+
+      // b) Unión: juntamos los dos arrays y quitamos repetidos con un Set
+      function unirConjuntos(a, b) {
+        let conjunto = new Set(a.concat(b));
+        return Array.from(conjunto);
+      }
+
+      // c) Los que están en uno solo de los dos conjuntos
+      function disjuntosConjuntos(a, b) {
+        let setA = new Set(a);
+        let setB = new Set(b);
+        let resultado = [];
+
+        for (let i = 0; i < a.length; i++) {
+          if (!setB.has(a[i])) {        // está en A pero no en B
+            resultado.push(a[i]);
+          }
+        }
+        for (let i = 0; i < b.length; i++) {
+          if (!setA.has(b[i])) {        // está en B pero no en A
+            resultado.push(b[i]);
+          }
+        }
+        return resultado;
+      }
+
+      // d) Convierte el array en un string con llaves
+      function mostrarConjunto(conjunto) {
+        return "{" + conjunto.join(", ") + "}";
+      }
+
+      document.getElementById("form3").addEventListener("submit", ejercicio3);
+      function ejercicio3(event) {
+        event.preventDefault();
+        let lista = listaNumeros(document.getElementById("lista3").value);
+        let a = crearConjunto(...listaNumeros(document.getElementById("conjuntoA3").value));
+        let b = crearConjunto(...listaNumeros(document.getElementById("conjuntoB3").value));
+
+        document.getElementById("salida3").innerHTML =
+          "<p><strong>a)</strong> crearConjunto(" + lista.join(",") + ")<br>→ " + mostrarArray(crearConjunto(...lista)) + "</p>" +
+          "<p><strong>b)</strong> unirConjuntos(" + mostrarArray(a) + ", " + mostrarArray(b) + ")<br>→ " + mostrarArray(unirConjuntos(a, b)) + "</p>" +
+          "<p><strong>c)</strong> disjuntosConjuntos(" + mostrarArray(a) + ", " + mostrarArray(b) + ")<br>→ " + mostrarArray(disjuntosConjuntos(a, b)) + "</p>" +
+          "<p><strong>d)</strong> mostrarConjunto(A) → " + mostrarConjunto(a) + "<br>mostrarConjunto(B) → " + mostrarConjunto(b) + "</p>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 4. Métodos funcionales 1 (0,75 puntos)</h2>
+      <p>Crea una función <code>tresMitad(array)</code> que recorra un array de cadenas y devuelva, para cada una, la
+        cadena de tres caracteres que aparecen en la mitad (el central y sus dos laterales). Si tiene menos de 3 se
+        devuelve entera. Si tiene longitud par, para la mitad se escoge mitad-1. Debe hacerse con métodos funcionales.
+      </p>
+      <p><code>tresMitad(['pepes','Lopez','c','javascript','java'])</code> → <code>'epe','ope','c','asc','jav'</code>
+      </p>
+      <div class="workspace">
+        <form id="form4">
+          <label>Cadenas <input type="text" id="cadenas4" value="pepes, Lopez, c, javascript, java" size="40"></label>
+          <button type="submit">Calcular</button>
+        </form>
+        <div id="salida4" class="output">Introduce una lista de cadenas.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 4 //////////////////////////////////////////////////////////////////////////////
+
+      // map: aplica la función a cada cadena y devuelve un array nuevo con los resultados
+      function tresMitad(array) {
+        return array.map(function (cadena) {
+          // Menos de 3 letras: se devuelve entera
+          if (cadena.length < 3) {
+            return cadena;
+          }
+          // Posición del centro. Impar (5 letras) -> 2. Par (10 letras) -> 4 (mitad-1)
+          let centro = Math.floor((cadena.length - 1) / 2);
+          // Desde una letra antes del centro hasta una después
+          return cadena.substring(centro - 1, centro + 2);
+        });
+      }
+
+      document.getElementById("form4").addEventListener("submit", ejercicio4);
+      function ejercicio4(event) {
+        event.preventDefault();
+        let cadenas = listaPalabras(document.getElementById("cadenas4").value);
+
+        if (cadenas.length === 0) {
+          document.getElementById("salida4").innerHTML = '<span class="error">Introduce al menos una cadena.</span>';
+          return;
+        }
+
+        let resultado = tresMitad(cadenas);
+        let textos = [];
+        for (let i = 0; i < resultado.length; i++) {
+          textos.push("'" + esc(resultado[i]) + "'");
+        }
+        document.getElementById("salida4").innerHTML = "<strong>" + textos.join(", ") + "</strong>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 5. Métodos funcionales 2 (0,75 puntos)</h2>
+      <p>Crea una función <code>sumarPotencias2Indices</code> que devuelva el resultado de multiplicar cada número por
+        su posición elevado a 2 y sumarlos. Por ejemplo, <code>sumarPotencias2Indices([1,3,2,2,1])</code> = 1*1 + 3*2 +
+        2*4 + 2*8 + 1*16 = 47.</p>
+      <div class="workspace">
+        <form id="form5">
+          <label>Números <input type="text" id="numeros5" value="1, 3, 2, 2, 1" size="35"></label>
+          <button type="submit">Calcular</button>
+        </form>
+        <div id="salida5" class="output">Introduce una lista de números.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 5 //////////////////////////////////////////////////////////////////////////////
+
+      // reduce: va recorriendo el array y acumulando una suma.
+      //   total    = lo que llevamos sumado (empieza en 0)
+      //   numero   = el elemento actual
+      //   posicion = su posición (0, 1, 2...)
+      // Math.pow(2, posicion) = 2 elevado a la posición: 1, 2, 4, 8, 16...
+      function sumarPotencias2Indices(array) {
+        return array.reduce(function (total, numero, posicion) {
+          return total + numero * Math.pow(2, posicion);
+        }, 0);
+      }
+
+      document.getElementById("form5").addEventListener("submit", ejercicio5);
+      function ejercicio5(event) {
+        event.preventDefault();
+        let numeros = listaNumeros(document.getElementById("numeros5").value);
+
+        if (numeros.length === 0) {
+          document.getElementById("salida5").innerHTML = '<span class="error">Introduce al menos un número.</span>';
+          return;
+        }
+
+        // Texto con la operación completa: 1*1 + 3*2 + ...
+        let terminos = [];
+        for (let i = 0; i < numeros.length; i++) {
+          terminos.push(numeros[i] + "*" + Math.pow(2, i));
+        }
+        document.getElementById("salida5").innerHTML =
+          "sumarPotencias2Indices(" + mostrarArray(numeros) + ")<br>= " + terminos.join(" + ") +
+          " = <strong>" + sumarPotencias2Indices(numeros) + "</strong>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 6. Métodos funcionales 3 (0,75 puntos)</h2>
+      <p>Crea una función <code>ordenTamaño</code> que tenga por entrada un array de strings y los devuelva ordenados
+        por su tamaño y, si son iguales, por el orden alfabético de la <em>primera letra</em>.</p>
+      <p><code>ordenTamaño(["hola", "mv", "adios", "xz", " b"])</code> →
+        <code>[" b", "mv", "xz", "hola", "adios"]</code></p>
+      <div class="workspace">
+        <form id="form6">
+          <label>Cadenas <input type="text" id="cadenas6" value="hola, mv, adios, xz, b" size="40"></label>
+          <button type="submit">Ordenar</button>
+        </form>
+        <div id="salida6" class="output">Introduce una lista de cadenas.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 6 //////////////////////////////////////////////////////////////////////////////
+
+      // sort con una función que compara dos cadenas (a y b):
+      //   número negativo -> a va antes, positivo -> b va antes
+      function ordenTamaño(array) {
+        let copia = array.slice();   // copia para no modificar el array original
+        copia.sort(function (a, b) {
+          // Si tienen distinto tamaño, manda el tamaño
+          if (a.length !== b.length) {
+            return a.length - b.length;
+          }
+          // Si tienen el mismo tamaño, se compara la primera letra
+          return a[0].localeCompare(b[0]);
+        });
+        return copia;
+      }
+
+      document.getElementById("form6").addEventListener("submit", ejercicio6);
+      function ejercicio6(event) {
+        event.preventDefault();
+        let cadenas = listaPalabras(document.getElementById("cadenas6").value);
+
+        if (cadenas.length === 0) {
+          document.getElementById("salida6").innerHTML = '<span class="error">Introduce al menos una cadena.</span>';
+          return;
+        }
+
+        let resultado = ordenTamaño(cadenas);
+        let textos = [];
+        for (let i = 0; i < resultado.length; i++) {
+          textos.push('"' + esc(resultado[i]) + '"');
+        }
+        document.getElementById("salida6").innerHTML = "<strong>[" + textos.join(", ") + "]</strong>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 7. Métodos funcionales 4 (1 punto)</h2>
+      <p>Crea una función <code>sumasLetras(ArrayDoble)</code> que sume todos los elementos de un array de arrays. Puede
+        haber letras con los valores hexadecimales A = 10, B = 11 ... F = 15. Si sale algo más que F es un error.</p>
+      <p><code>sumasLetras([1,2], ["B",1,1], [1,3,"A"])</code> → 1+2+11+1+1+1+3+10 = 30</p>
+      <div class="workspace">
+        <form id="form7">
+          <label>Array de arrays <input type="text" id="arrays7" value='[1,2],["B",1,1],[1,3,"A"]' size="40"></label>
+          <button type="submit">Sumar</button>
+        </form>
+        <p class="small">Escribe las letras entre comillas dobles, por ejemplo <code>"B"</code>.</p>
+        <div id="salida7" class="output">Introduce los arrays.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 7 //////////////////////////////////////////////////////////////////////////////
+
+      // Devuelve el valor de un elemento: si es un número, ese número; si es una letra A-F, su valor (A=10...F=15)
+      function valorElemento(elemento) {
+        if (typeof elemento === "number") {
+          return elemento;
+        }
+        if (typeof elemento === "string") {
+          let letra = elemento.toUpperCase();
+          let letrasValidas = "ABCDEF";
+          let posicion = letrasValidas.indexOf(letra);   // A->0, B->1 ... F->5
+          if (letra.length === 1 && posicion !== -1) {
+            return 10 + posicion;                          // A->10, B->11 ... F->15
+          }
+        }
+        // Cualquier otra cosa (por ejemplo "G") es un error
+        throw new Error("Valor no válido: " + JSON.stringify(elemento));
+      }
+
+      // reduce dentro de reduce: el de fuera suma las filas y el de dentro suma los elementos de cada fila
+      function sumasLetras(arrayDoble) {
+        return arrayDoble.reduce(function (total, fila) {
+          let sumaFila = fila.reduce(function (subtotal, elemento) {
+            return subtotal + valorElemento(elemento);
+          }, 0);
+          return total + sumaFila;
+        }, 0);
+      }
+
+      document.getElementById("form7").addEventListener("submit", ejercicio7);
+      function ejercicio7(event) {
+        event.preventDefault();
+        let salida = document.getElementById("salida7");
+        try {
+          // JSON.parse convierte el texto en arrays de verdad
+          let arrayDoble = JSON.parse("[" + document.getElementById("arrays7").value + "]");
+          salida.innerHTML = "Suma = <strong>" + sumasLetras(arrayDoble) + "</strong>";
+        } catch (error) {
+          salida.innerHTML = '<span class="error">Error: ' + esc(error.message) + "</span>";
+        }
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 8. Métodos funcionales 5 (1 punto)</h2>
+      <p>Crea una función <code>contarCadenas(array)</code> que, dado un array con palabras repetidas, las agrupe y
+        cuente cuántas veces aparece cada una, usando únicamente <code>reduce</code>. Debe generar un array de arrays
+        con el formato <code>["palabra", cantidad]</code>.</p>
+      <ul>
+        <li><code>contarCadenas(palabras)</code> → <code>[ ["js", 3], ["html", 1], ["css", 2], ["react", 1] ]</code>
+        </li>
+        <li>Ordena el resultado de mayor a menor cantidad:
+          <code>[ ["js", 3], ["css", 2], ["html", 1], ["react", 1] ]</code></li>
+      </ul>
+      <div class="workspace">
+        <form id="form8">
+          <label>Palabras <input type="text" id="palabras8" value="js, html, css, js, css, js, react" size="40"></label>
+          <button type="submit">Contar</button>
+        </form>
+        <div id="salida8" class="output">Introduce una lista de palabras.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 8 //////////////////////////////////////////////////////////////////////////////
+
+      // reduce recorre las palabras. "acumulado" es el array de pares [palabra, cantidad] que vamos construyendo.
+      function contarCadenas(array) {
+        return array.reduce(function (acumulado, palabra) {
+          // Buscamos si la palabra ya está en el acumulado
+          let posicion = -1;
+          for (let i = 0; i < acumulado.length; i++) {
+            if (acumulado[i][0] === palabra) {
+              posicion = i;
+            }
+          }
+
+          if (posicion === -1) {
+            acumulado.push([palabra, 1]);    // palabra nueva: cantidad 1
+          } else {
+            acumulado[posicion][1]++;        // ya existía: sumamos 1
+          }
+          return acumulado;
+        }, []);
+      }
+
+      // Ordena de mayor a menor cantidad
+      function ordenarPorCantidad(pares) {
+        let copia = pares.slice();
+        copia.sort(function (a, b) {
+          return b[1] - a[1];
+        });
+        return copia;
+      }
+
+      // Escribe los pares como [ ["js", 3], ["css", 2] ]
+      function mostrarPares(pares) {
+        let textos = [];
+        for (let i = 0; i < pares.length; i++) {
+          textos.push('["' + esc(pares[i][0]) + '", ' + pares[i][1] + "]");
+        }
+        return "[ " + textos.join(", ") + " ]";
+      }
+
+      document.getElementById("form8").addEventListener("submit", ejercicio8);
+      function ejercicio8(event) {
+        event.preventDefault();
+        let palabras = listaPalabras(document.getElementById("palabras8").value);
+
+        if (palabras.length === 0) {
+          document.getElementById("salida8").innerHTML = '<span class="error">Introduce al menos una palabra.</span>';
+          return;
+        }
+        let contadas = contarCadenas(palabras);
+        document.getElementById("salida8").innerHTML =
+          "<p>contarCadenas(palabras)<br><strong>" + mostrarPares(contadas) + "</strong></p>" +
+          "<p>Ordenado de mayor a menor:<br><strong>" + mostrarPares(ordenarPorCantidad(contadas)) + "</strong></p>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 9. Arrays multidimensionales (1,25 puntos)</h2>
+      <p>Dado un valor <code>num</code>, haz una función que devuelva un array del triángulo de Pascal y muéstralo por
+        pantalla en forma de tabla y de triángulo.</p>
+      <p>Cada celda es la suma de la celda de arriba y la de arriba a la izquierda. La primera columna es siempre 1.</p>
+      <div class="workspace">
+        <form id="form9">
+          <label>Valor n <input type="number" id="n9" min="0" max="20" value="6" required></label>
+          <button type="submit">Generar</button>
+        </form>
+        <div id="salida9" class="output">Introduce un valor.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 9 //////////////////////////////////////////////////////////////////////////////
+
+      // Crea una matriz de (n+1) filas x (n+1) columnas
+      function pascal(n) {
+        let triangulo = [];
+        for (let i = 0; i <= n; i++) {        // i = fila
+          triangulo[i] = [];
+          for (let j = 0; j <= n; j++) {      // j = columna
+            if (j === 0) {
+              triangulo[i][j] = 1;            // la primera columna siempre es 1
+            } else if (i === 0) {
+              triangulo[i][j] = 0;            // la primera fila (salvo el 1) son ceros
+            } else {
+              // suma de la celda de arriba y la de arriba a la izquierda
+              triangulo[i][j] = triangulo[i - 1][j] + triangulo[i - 1][j - 1];
+            }
+          }
+        }
+        return triangulo;
+      }
+
+      // Dibuja la matriz como tabla HTML. "diagonal" es opcional: lista de textos "fila,columna" a resaltar.
+      function tablaPascal(triangulo, diagonal) {
+        let html = '<div style="overflow-x:auto"><table class="pascal">';
+        for (let i = 0; i < triangulo.length; i++) {
+          html += "<tr>";
+          for (let j = 0; j < triangulo[i].length; j++) {
+            let resaltar = diagonal && diagonal.indexOf(i + "," + j) !== -1;
+            html += "<td" + (resaltar ? ' class="diag"' : "") + ">" + triangulo[i][j] + "</td>";
+          }
+          html += "</tr>";
+        }
+        return html + "</table></div>";
+      }
+
+      document.getElementById("form9").addEventListener("submit", ejercicio9);
+      function ejercicio9(event) {
+        event.preventDefault();
+        let salida = document.getElementById("salida9");
+        let n = parseInt(document.getElementById("n9").value, 10);
+
+        if (isNaN(n) || n < 0 || n > 20) {
+          salida.innerHTML = '<span class="error">Introduce un entero entre 0 y 20.</span>';
+          return;
+        }
+
+        let triangulo = pascal(n);
+
+        // En forma de triángulo: en la fila i solo mostramos las i+1 primeras celdas
+        let filasTriangulo = "";
+        for (let i = 0; i <= n; i++) {
+          let numerosFila = [];
+          for (let j = 0; j <= i; j++) {
+            numerosFila.push(triangulo[i][j]);
+          }
+          filasTriangulo += "<div>" + numerosFila.join("&nbsp;&nbsp;&nbsp;") + "</div>";
+        }
+
+        salida.innerHTML =
+          "<p><strong>En forma de tabla:</strong></p>" + tablaPascal(triangulo) +
+          '<p><strong>En forma de triángulo:</strong></p><div class="triangulo">' + filasTriangulo + "</div>";
+      }
+    </script>
+
+
+    <section class="exercise">
+      <h2>Ejercicio 10. Fibonacci (1,25 puntos)</h2>
+      <p>Modifica el anterior para calcular un término de la secuencia de Fibonacci usando el triángulo de Pascal,
+        sabiendo que se calcula con las diagonales de este triángulo:</p>
+      <p><code>fib(n) = triangulo[n][1] + triangulo[n-1][2] + ... + triangulo[1][n]</code> (contando desde 1)</p>
+      <div class="workspace">
+        <form id="form10">
+          <label>Término n <input type="number" id="n10" min="0" max="30" value="7" required></label>
+          <button type="submit">Calcular</button>
+        </form>
+        <div id="salida10" class="output">Introduce un término.</div>
+      </div>
+    </section>
+
+    <script>
+      /////////////////////// Ejercicio 10 /////////////////////////////////////////////////////////////////////////////
+
+      // Usa la función pascal() del ejercicio 9.
+      // Contando desde 1, sumamos triangulo[n][1] + triangulo[n-1][2] + ... + triangulo[1][n].
+      // En el array (se cuenta desde 0) es la celda [fila - 1][columna - 1].
+      function fibonacci(n) {
+        let triangulo = pascal(n - 1);      // matriz de n filas x n columnas
+        let suma = 0;
+        let valores = [];                   // los números que se suman
+        let coordenadas = [];               // los textos triangulo[fila][columna]
+        let diagonal = [];                  // celdas a resaltar en la tabla
+
+        for (let k = 1; k <= n; k++) {
+          let fila = n + 1 - k;             // empieza en n y baja hasta 1
+          let columna = k;                  // empieza en 1 y sube hasta n
+          let valor = triangulo[fila - 1][columna - 1];
+
+          suma += valor;
+          valores.push(valor);
+          coordenadas.push("triangulo[" + fila + "][" + columna + "]");
+          diagonal.push((fila - 1) + "," + (columna - 1));
+        }
+        return {suma: suma, valores: valores, coordenadas: coordenadas, diagonal: diagonal, triangulo: triangulo};
+      }
+
+      document.getElementById("form10").addEventListener("submit", ejercicio10);
+      function ejercicio10(event) {
+        event.preventDefault();
+        let salida = document.getElementById("salida10");
+        let n = parseInt(document.getElementById("n10").value, 10);
+
+        if (isNaN(n) || n < 0 || n > 30) {
+          salida.innerHTML = '<span class="error">Introduce un entero entre 0 y 30.</span>';
+          return;
+        }
+        if (n === 0) {
+          salida.innerHTML = "fib(0) = <strong>0</strong>";
+          return;
+        }
+
+        let r = fibonacci(n);
+        salida.innerHTML =
+          "<p>fib(" + n + ") = " + r.coordenadas.join(" + ") + "<br>= " + r.valores.join(" + ") +
+          " = <strong>" + r.suma + "</strong></p>" +
+          '<p class="small">Celdas de la diagonal resaltadas:</p>' + tablaPascal(r.triangulo, r.diagonal);
+      }
+    </script>
+
+  </main>
+
+</body>
+
+</html>
